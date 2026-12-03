@@ -85,9 +85,16 @@
         <button id="next-wave" class="button primary" disabled data-i18n="startWave">Iniciar oleada</button>
         <button id="save-stage" class="button ghost" disabled>Guardar etapa</button>
         <button id="restart-game" class="button danger" data-i18n="restart">Reiniciar</button>
+        <button id="pause-game" class="button ghost" disabled data-i18n="pause">Pausar</button>
+        <button id="end-run" class="button danger" disabled>Finalizar partida</button>
+        <button id="speed-toggle" class="button ghost" data-i18n="speedToggle">Velocidad x2</button>
+        <label class="microcopy"><input id="reduced-motion" type="checkbox" /> Reducir movimiento</label>
+
+      </div>
+      <div class="controls-row controls-row-right">
         <details class="navbar-status-menu">
-          <summary class="navbar-status-trigger" aria-label="Abrir estado de defensa">
-            <span>Estado de defensa</span>
+          <summary class="navbar-status-trigger" aria-label="Abrir Defensa">
+            <span>Defensa</span>
             <strong><span id="defense-status-value" aria-live="polite">Inactiva</span> · <span id="hp-value">20</span> HP · <span id="credits-value">300</span>c · <span id="wave-value">0 / 8</span></strong>
           </summary>
           <div class="navbar-status-panel" aria-label="Estado de defensa">
@@ -104,12 +111,10 @@
             <span><span class="side-label">Sector</span><strong>2042-A</strong></span>
           </div>
         </details>
-      </div>
-      <div class="controls-row controls-row-right">
-        <button id="pause-game" class="button ghost" disabled data-i18n="pause">Pausar</button>
-        <button id="end-run" class="button danger" disabled>Finalizar partida</button>
-        <button id="speed-toggle" class="button ghost" data-i18n="speedToggle">Velocidad x2</button>
-        <label class="microcopy"><input id="reduced-motion" type="checkbox" /> Reducir movimiento</label>
+
+
+
+
         <section class="music-console audio-console" aria-label="Controles de audio">
           <h3 class="audio-console-title">AUDIO</h3>
           <label class="volume-control" for="volume-control"><span>Sonido</span><input id="volume-control" type="range" min="0" max="100" step="5" value="70" /></label>
