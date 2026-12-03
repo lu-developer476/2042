@@ -24,7 +24,7 @@
       </a>
       <div class="navbar-links">
         {% block nav_play %}<a href="{% url 'home' %}" data-i18n="navPlay">Partida</a>{% endblock %}
-        <button class="navbar-dialog-trigger" type="button" data-dialog-target="guide-dialog" aria-haspopup="dialog">Guía</button>
+        <button class="navbar-dialog-trigger" type="button" data-dialog-target="guide-dialog" aria-haspopup="dialog">Tutorial</button>
         <a href="{% url 'leaderboard' %}" data-i18n="navLeaderboard">Ranking</a>
         <a href="/admin/" data-i18n="navAdmin">Administración</a>
       </div>
@@ -36,9 +36,9 @@
     </nav>
 
     <dialog id="guide-dialog" class="info-dialog guide-dialog">
-      <section class="card dialog-card guide-dialog-card" aria-label="Guía de campo: ítems y enemigos">
+      <section class="card dialog-card guide-dialog-card" aria-label="Guía: ítems y enemigos">
         <button class="dialog-close" type="button" data-dialog-close aria-label="Cerrar">×</button>
-        <h2>Guía de campo</h2>
+        <h2 class="guide-dialog-title">Guía</h2>
         <div class="guide-tabs" role="tablist" aria-label="Secciones de la guía">
           <button id="guide-items-tab" class="button primary guide-tab" type="button" role="tab" aria-selected="true" aria-controls="guide-items-panel" data-guide-tab="guide-items-panel">Ítems</button>
           <button id="guide-enemies-tab" class="button ghost guide-tab" type="button" role="tab" aria-selected="false" aria-controls="guide-enemies-panel" data-guide-tab="guide-enemies-panel" tabindex="-1">Enemigos</button>
@@ -54,7 +54,7 @@
         </section>
         <section id="guide-enemies-panel" class="guide-tab-panel" role="tabpanel" aria-labelledby="guide-enemies-tab" hidden>
           <section class="guide-enemies" aria-labelledby="guide-enemies-title">
-            <p class="microcopy">Las cifras son valores base; la vida, velocidad, daño y refuerzos crecen procedimentalmente en cada etapa según la dificultad.</p>
+            <p class="microcopy">Las cifras son valores base; sus estadísticas aumentan en cada etapa según la dificultad.</p>
             <div class="guide-enemy-grid">
               <article><strong>◈ Drone Scout</strong><p>28 HP · 80 vel. · 1 daño.<span>Dispara a torres cercanas.</span></p></article>
               <article><strong>▰ Crawler Unit</strong><p>62 HP · 48 vel. · 1 daño.<span>Resiste 12% del Pulse y dispara a torres.</span></p></article>
@@ -68,24 +68,6 @@
         </section>
       </section>
     </dialog>
-    <script>
-      document.querySelectorAll('.guide-tab').forEach((button) => {
-        button.addEventListener('click', () => {
-          const targetId = button.dataset.guidePanel;
-          document.querySelectorAll('.guide-panel').forEach((panel) => {
-            panel.classList.toggle('hidden', panel.id !== targetId);
-          });
-          document.querySelectorAll('.guide-tab').forEach((tab) => {
-            const active = tab === button;
-            tab.classList.toggle('primary', active);
-            tab.classList.toggle('ghost', !active);
-            tab.setAttribute('aria-pressed', String(active));
-          });
-          document.querySelector('.guide-tip')?.classList.toggle('hidden', targetId !== 'guide-items-panel');
-        });
-      });
-    </script>
-
     <main class="page-shell">
       {% block content %}{% endblock %}
     </main>
