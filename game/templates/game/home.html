@@ -1,5 +1,6 @@
 {% extends 'game/base.html' %}
 {% load static %}
+{% block body_class %}game-page{% endblock %}
 {% block title %}Tower Defense{% endblock %}
 {% block nav_play %}
 <button class="navbar-dialog-trigger" type="button" data-dialog-target="play-dialog" aria-haspopup="dialog" data-i18n="navPlay">Nueva partida</button>
@@ -125,6 +126,16 @@
       </div>
     </dl>
   </section>
+</section>
+
+<section class="desktop-only-notice" role="status" aria-live="polite">
+  <div class="desktop-only-notice__card card">
+    <div class="desktop-only-notice__mark" aria-hidden="true">2042</div>
+    <p class="eyebrow">Interfaz optimizada para escritorio</p>
+    <h1>La defensa necesita una pantalla más amplia</h1>
+    <p class="desktop-only-notice__width-hint">2042 está diseñado exclusivamente para Desktop. Abrí el juego en una ventana de al menos 961 px de ancho para mantener el tablero y todos los controles visibles, sin desplazamiento.</p>
+    <p class="desktop-only-notice__height-hint">La ventana es demasiado baja para mostrar el tablero y los controles sin superposiciones. Maximizala o aumentá su altura a más de 620 px.</p>
+  </div>
 </section>
 {% endblock %}
 {% block extra_js %}
