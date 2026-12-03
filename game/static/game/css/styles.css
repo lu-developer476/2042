@@ -2571,3 +2571,12 @@ body.game-page .music-console .audio-utility-control {
     padding-inline: 4px;
   }
 }
+
+
+/* Distribute navigation actions evenly across their available container width. */
+.navbar-links > a,
+.navbar-links > button {
+  flex: 1 1 0;
+  min-width: 0;
+  text-align: center;
+}
