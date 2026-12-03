@@ -56,13 +56,82 @@
           <section class="guide-enemies" aria-labelledby="guide-enemies-title">
             <p class="microcopy">Las cifras son valores base; sus estadísticas aumentan en cada etapa según la dificultad.</p>
             <div class="guide-enemy-grid">
-              <article><strong>◈ Drone Scout</strong><p>28 HP · 80 vel. · 1 daño.<span>Dispara a torres cercanas.</span></p></article>
-              <article><strong>▰ Crawler Unit</strong><p>62 HP · 48 vel. · 1 daño.<span>Resiste 12% del Pulse y dispara a torres.</span></p></article>
-              <article><strong>▣ Tank Mech</strong><p>150 HP · 28 vel. · 2 daño.<span>Blindado; su cañón daña torres.</span></p></article>
-              <article><strong>◌ Ghost Signal</strong><p>90 HP · 68 vel. · 1 daño.<span>18% de evasión y fuego contra torres.</span></p></article>
-              <article><strong>◉ Aegis Guard</strong><p>86 HP + 70 escudo · 38 vel.<span>Dispara a torres; vulnerable a misiles.</span></p></article>
-              <article><strong>◇ Tower Saboteur</strong><p>118 HP · 44 vel. · 1 daño.<span>Especialista en atacar torres; vulnerable a Burst.</span></p></article>
-              <article><strong>✹ Overseer</strong><p>520 HP · 24 vel. · 5 daño.<span>Jefe pesado con fuego contra torres.</span></p></article>
+              <article>
+                <div class="guide-enemy-heading">
+                  <svg class="guide-enemy-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false" style="color:#6df2ff">
+                    <path d="M51 32 20 23 25.4 32 20 41Z" fill="currentColor" stroke="rgba(255,255,255,.72)" stroke-width="2" stroke-linejoin="round"/>
+                  </svg>
+                  <strong>Dron explorador</strong>
+                </div>
+                <p class="guide-enemy-stats">28 puntos de vida · velocidad: 80 · daño: 1 punto.</p>
+                <p class="guide-enemy-description">Ataca las torres cercanas.</p>
+              </article>
+              <article>
+                <div class="guide-enemy-heading">
+                  <svg class="guide-enemy-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false" style="color:#8cff7e">
+                    <rect x="14" y="19.4" width="36" height="25.2" fill="currentColor" stroke="rgba(255,255,255,.72)" stroke-width="2"/>
+                    <path d="M21.2 21.5 5.9 15.5 M21.2 32 5.9 32 M21.2 42.5 5.9 48.5 M42.8 21.5 58.1 15.5 M42.8 32 58.1 32 M42.8 42.5 58.1 48.5" fill="none" stroke="rgba(255,255,255,.72)" stroke-width="2" stroke-linecap="round"/>
+                  </svg>
+                  <strong>Unidad rastreadora</strong>
+                </div>
+                <p class="guide-enemy-stats">62 puntos de vida · velocidad: 48 · daño: 1 punto.</p>
+                <p class="guide-enemy-description">Resiste un 12 % del daño de las torres de pulso y también las ataca.</p>
+              </article>
+              <article>
+                <div class="guide-enemy-heading">
+                  <svg class="guide-enemy-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false" style="color:#ffbf69">
+                    <rect x="12.8" y="16.6" width="38.4" height="30.8" rx="5" fill="currentColor" stroke="rgba(255,255,255,.72)" stroke-width="2"/>
+                    <rect x="28.2" y="12.8" width="21.1" height="7" fill="#241308"/>
+                  </svg>
+                  <strong>Tanque mecánico</strong>
+                </div>
+                <p class="guide-enemy-stats">150 puntos de vida · velocidad: 28 · daño: 2 puntos.</p>
+                <p class="guide-enemy-description">Su blindaje reduce el daño de pulso y ralentización; su cañón también ataca torres.</p>
+              </article>
+              <article>
+                <div class="guide-enemy-heading">
+                  <svg class="guide-enemy-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false" style="color:#d8a7ff">
+                    <ellipse cx="32" cy="32" rx="19.4" ry="13" fill="currentColor" fill-opacity=".82" stroke="rgba(255,255,255,.72)" stroke-width="2"/>
+                    <circle cx="39.7" cy="27.2" r="4.5" fill="#ffffff"/>
+                  </svg>
+                  <strong>Señal espectral</strong>
+                </div>
+                <p class="guide-enemy-stats">90 puntos de vida · velocidad: 68 · daño: 1 punto.</p>
+                <p class="guide-enemy-description">Tiene un 18 % de probabilidad de evadir ataques y dispara contra torres.</p>
+              </article>
+              <article>
+                <div class="guide-enemy-heading">
+                  <svg class="guide-enemy-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false" style="color:#7ef7c8">
+                    <circle cx="32" cy="32" r="22.1" fill="currentColor" stroke="rgba(255,255,255,.72)" stroke-width="2"/>
+                    <path d="M55.8 8.1 A32.6 32.6 0 0 1 55.8 55.9" fill="none" stroke="#7ef7c8" stroke-width="2"/>
+                  </svg>
+                  <strong>Guardián Égida</strong>
+                </div>
+                <p class="guide-enemy-stats">86 puntos de vida + 70 de escudo · velocidad: 38 · daño: 1 punto.</p>
+                <p class="guide-enemy-description">Ataca torres y recibe un 18 % más de daño de los misiles.</p>
+              </article>
+              <article>
+                <div class="guide-enemy-heading">
+                  <svg class="guide-enemy-icon" viewBox="0 0 72 72" aria-hidden="true" focusable="false" style="color:#ff7ca7">
+                    <path d="M63.2 36 19.7 15.6 28.9 36 19.7 56.4Z" fill="currentColor" stroke="rgba(255,255,255,.72)" stroke-width="2" stroke-linejoin="round"/>
+                    <rect x="31.9" y="6.4" width="27.5" height="6.8" fill="currentColor"/>
+                  </svg>
+                  <strong>Saboteador de torres</strong>
+                </div>
+                <p class="guide-enemy-stats">118 puntos de vida · velocidad: 44 · daño: 1 punto.</p>
+                <p class="guide-enemy-description">Ataca torres y recibe un 12 % más de daño de los ataques de ráfaga.</p>
+              </article>
+              <article>
+                <div class="guide-enemy-heading">
+                  <svg class="guide-enemy-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false" style="color:#ff5e8e">
+                    <path d="M32 32 62.5 32 41.5 48.4 16.8 58.4 13.1 32 16.8 5.6 41.5 15.6Z" fill="currentColor" stroke="rgba(255,255,255,.72)" stroke-width="2" stroke-linejoin="round"/>
+                    <circle cx="32" cy="32" r="8.8" fill="#08040a"/>
+                  </svg>
+                  <strong>Supervisor</strong>
+                </div>
+                <p class="guide-enemy-stats">520 puntos de vida · velocidad: 24 · daño: 5 puntos.</p>
+                <p class="guide-enemy-description">Jefe pesado que también dispara contra las torres.</p>
+              </article>
             </div>
           </section>
         </section>
