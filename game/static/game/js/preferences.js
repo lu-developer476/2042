@@ -61,6 +61,40 @@ function initDialogTriggers() {
   });
 }
 
+function initGuideTabs() {
+  const tabs = [...document.querySelectorAll('[data-guide-tab]')];
+  if (!tabs.length) return;
+
+  const activateTab = (activeTab) => {
+    tabs.forEach((tab) => {
+      const isActive = tab === activeTab;
+      const panel = document.getElementById(tab.dataset.guideTab);
+      tab.setAttribute('aria-selected', String(isActive));
+      tab.tabIndex = isActive ? 0 : -1;
+      tab.classList.toggle('primary', isActive);
+      tab.classList.toggle('ghost', !isActive);
+      if (panel) panel.hidden = !isActive;
+    });
+  };
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => activateTab(tab));
+    tab.addEventListener('keydown', (event) => {
+      let nextIndex = index;
+      if (event.key === 'ArrowRight') nextIndex = (index + 1) % tabs.length;
+      else if (event.key === 'ArrowLeft') nextIndex = (index - 1 + tabs.length) % tabs.length;
+      else if (event.key === 'Home') nextIndex = 0;
+      else if (event.key === 'End') nextIndex = tabs.length - 1;
+      else return;
+      event.preventDefault();
+      tabs[nextIndex].focus();
+      activateTab(tabs[nextIndex]);
+    });
+  });
+
+  activateTab(tabs[0]);
+}
+
 function applyLanguage(language) {
   const dictionary = translations[language] || translations.es;
   document.documentElement.lang = language;
@@ -85,6 +119,7 @@ applyTheme(storedTheme);
 
 document.addEventListener('DOMContentLoaded', () => {
   initDialogTriggers();
+  initGuideTabs();
   applyLanguage(storedLanguage);
   document.getElementById('language-toggle')?.addEventListener('click', () => {
     const next = document.documentElement.lang === 'es' ? 'en' : 'es';
