@@ -66,7 +66,7 @@ button, input { font: inherit; }
   position: relative;
   z-index: 100;
   display: grid;
-  grid-template-columns: minmax(220px, 0.9fr) auto minmax(250px, 0.9fr) auto;
+  grid-template-columns: max-content minmax(0, 1fr) max-content max-content;
   align-items: center;
   gap: 18px;
   padding: 10px 14px;
@@ -83,7 +83,7 @@ button, input { font: inherit; }
 .brand-kicker, .eyebrow { color: var(--cyan); font-size: 0.72rem; letter-spacing: 0.24em; text-transform: uppercase; }
 .brand-title { font-size: clamp(1rem, 1.4vw, 1.3rem); font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .navbar-links, .navbar-status-menu, .preference-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
-.navbar-links { justify-content: center; padding: 8px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255,255,255,0.05); }
+.navbar-links { justify-self: center; width: max-content; max-width: 100%; justify-content: center; padding: 8px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255,255,255,0.05); }
 .navbar-links a, .navbar-dialog-trigger, .navbar-status-trigger, .side-nav a { color: var(--muted); font-weight: 700; padding: 8px 12px; border-radius: 999px; }
 .navbar-dialog-trigger { border: 0; background: transparent; cursor: pointer; }
 .navbar-status-trigger { display: grid; gap: 3px; list-style: none; cursor: pointer; user-select: none; min-width: min(100%, 320px); }
@@ -1903,7 +1903,7 @@ body.game-page .app-shell {
 
 body.game-page .navbar {
   min-height: 64px;
-  grid-template-columns: minmax(190px, 0.8fr) auto minmax(220px, 0.9fr) auto;
+  grid-template-columns: max-content minmax(0, 1fr) max-content max-content;
   gap: clamp(8px, 0.8vw, 14px);
   padding: 8px 12px;
 }
@@ -2218,7 +2218,7 @@ body.game-page .node-command-popover .stat-list {
 
 @media (min-width: 961px) and (max-width: 1200px) {
   body.game-page .navbar {
-    grid-template-columns: minmax(150px, 0.7fr) auto minmax(180px, 0.7fr) auto;
+    grid-template-columns: max-content minmax(0, 1fr) max-content max-content;
     gap: 7px;
   }
 
@@ -2432,5 +2432,5 @@ body.game-page .audio-panel-title {
 }
 
 .ranking-page .navbar {
-  grid-template-columns: minmax(220px, 1fr) auto auto;
+  grid-template-columns: max-content minmax(0, 1fr) max-content;
 }
