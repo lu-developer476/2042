@@ -2330,3 +2330,58 @@ body.game-page .audio-console .volume-control input {
   width: 100%;
   min-width: 0;
 }
+
+
+/* Keep the audio heading fully inside its bordered panel. */
+body.game-page .audio-panel-title {
+  grid-column: 1 / -1;
+  width: 100%;
+  padding: 3px 8px 7px;
+  border-bottom: 1px solid var(--line);
+  color: var(--cyan);
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.2;
+  text-align: center;
+}
+
+/* Separate the field guide into two clear, switchable sections. */
+.guide-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 8px 0 12px;
+}
+
+.guide-tabs .button {
+  width: 100%;
+  min-height: 38px;
+}
+
+.guide-panel {
+  width: 100%;
+}
+
+.guide-panel.hidden,
+.guide-tip.hidden {
+  display: none !important;
+}
+
+.guide-panel .guide-items {
+  margin-top: 8px;
+}
+
+.guide-panel.guide-enemies {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.ranking-page .navbar-status-menu {
+  display: none;
+}
+
+.ranking-page .navbar {
+  grid-template-columns: minmax(220px, 1fr) auto auto;
+}
