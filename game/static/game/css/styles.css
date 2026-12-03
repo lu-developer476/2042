@@ -2241,11 +2241,6 @@ body.game-page .node-command-popover .stat-list {
     padding: 7px;
   }
 
-  body.game-page .navbar {
-    min-height: 56px;
-    padding-block: 5px;
-  }
-
   body.game-page .board-only {
     grid-template-columns: clamp(138px, 10vw, 168px) minmax(0, 1fr) clamp(160px, 12vw, 190px);
     gap: 7px;
