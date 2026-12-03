@@ -2287,3 +2287,30 @@ body.game-page .node-command-popover .stat-list {
     display: block;
   }
 }
+
+
+/* Keep pause, end-run and speed controls on one horizontal row. */
+body.game-page .board-controls .controls-row-right {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+body.game-page .board-controls .controls-row-right > #pause-game,
+body.game-page .board-controls .controls-row-right > #end-run,
+body.game-page .board-controls .controls-row-right > #speed-toggle {
+  grid-row: 1;
+  min-width: 0;
+}
+
+body.game-page .board-controls .controls-row-right > .microcopy,
+body.game-page .board-controls .controls-row-right > .volume-control,
+body.game-page .board-controls .controls-row-right > .music-console {
+  grid-column: 1 / -1;
+}
+
+body.game-page .music-console legend {
+  grid-column: 1 / -1;
+}
+
+body.game-page .music-console .volume-control {
+  grid-template-columns: minmax(0, 1fr);
+}

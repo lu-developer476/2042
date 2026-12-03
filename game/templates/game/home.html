@@ -86,7 +86,6 @@
         <button id="next-wave" class="button primary" disabled data-i18n="startWave">Iniciar oleada</button>
         <button id="save-stage" class="button ghost" disabled>Guardar etapa</button>
         <button id="restart-game" class="button danger" data-i18n="restart">Reiniciar</button>
-        <button id="mute-audio" class="button ghost" type="button">Silenciar audio</button>
       </div>
       <div class="controls-row controls-row-right">
         <button id="pause-game" class="button ghost" disabled data-i18n="pause">Pausar</button>
@@ -95,13 +94,12 @@
         <label class="microcopy"><input id="reduced-motion" type="checkbox" /> Reducir movimiento</label>
         <label class="volume-control">Volumen <input id="volume-control" type="range" min="0" max="100" step="5" value="70" /></label>
         <fieldset class="music-console">
-          <legend>Música generativa</legend>
-          <label for="music-mix">Mezcla</label>
+          <legend>Música</legend>
           <select id="music-mix" class="input" aria-label="Elegir mezcla musical">
             <option value="house">House</option><option value="techno">Techno</option><option value="phunk">Phunk</option><option value="cyberpunk" selected>Cyberpunk</option><option value="dubstep">Dubstep</option>
           </select>
-          <button id="music-toggle" class="button ghost" type="button" aria-pressed="true">Pausar música</button>
-          <label class="volume-control" for="music-volume">Música <input id="music-volume" type="range" min="0" max="100" step="5" value="55" /></label>
+          <button id="music-toggle" class="button ghost" type="button" aria-pressed="true">Silenciar</button>
+          <label class="volume-control" for="music-volume"><span class="sr-only">Volumen de música</span><input id="music-volume" type="range" min="0" max="100" step="5" value="55" /></label>
           <p class="microcopy">Loops sintetizados en tiempo real: sin archivos ni licencias externas.</p>
         </fieldset>
       </div>

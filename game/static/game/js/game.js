@@ -43,7 +43,6 @@ const playDialog = document.getElementById('play-dialog');
 const defenseStatusValue = document.getElementById('defense-status-value');
 const defenseStatusPanelValue = document.getElementById('defense-status-panel-value');
 const accessibleStatus = document.getElementById('accessible-status');
-const muteAudioButton = document.getElementById('mute-audio');
 const volumeControl = document.getElementById('volume-control');
 const musicMixSelect = document.getElementById('music-mix');
 const musicToggleButton = document.getElementById('music-toggle');
@@ -1569,10 +1568,11 @@ function buildTowerAtNode(node, towerTypeKey) {
   state.towers.push(tower);
   state.towersBuilt += 1;
   announce(`${tower.type.name} construida. Créditos restantes: ${state.credits}.`);
-  state.selectedTowerId = tower.id;
+  state.selectedTowerId = null;
   state.selectedTowerType = null;
   updateHud();
-  openNodeCommand(node);
+  updateAbilityButtons();
+  closeNodeCommand();
 }
 
 function replaceTowerAtNode(node, towerTypeKey) {
@@ -1724,15 +1724,11 @@ endlessModeInput?.addEventListener('change', () => {
   updateHud();
   updateWavePreview();
 });
-muteAudioButton?.addEventListener('click', () => {
-  soundEngine.setMuted(soundEngine.enabled);
-  muteAudioButton.textContent = soundEngine.enabled ? 'Silenciar audio' : 'Activar audio';
-});
 volumeControl?.addEventListener('input', () => soundEngine.setVolume(volumeControl.value));
 musicMixSelect?.addEventListener('change', () => soundEngine.setMusicMix(musicMixSelect.value));
 musicToggleButton?.addEventListener('click', () => {
   soundEngine.setMusicEnabled(!soundEngine.musicEnabled);
-  musicToggleButton.textContent = soundEngine.musicEnabled ? 'Pausar música' : 'Activar música';
+  musicToggleButton.textContent = soundEngine.musicEnabled ? 'Silenciar' : 'Activar música';
   musicToggleButton.setAttribute('aria-pressed', String(soundEngine.musicEnabled));
 });
 musicVolumeControl?.addEventListener('input', () => soundEngine.setMusicVolume(musicVolumeControl.value));
@@ -1745,18 +1741,16 @@ document.addEventListener('keydown', (event) => {
   if (['INPUT', 'TEXTAREA', 'SELECT'].includes(event.target.tagName)) return;
   if (event.key === ' ') { event.preventDefault(); pauseButton.click(); }
   if (event.key.toLowerCase() === 'n') nextWaveButton.click();
-  if (event.key.toLowerCase() === 'm') muteAudioButton?.click();
   if (event.key.toLowerCase() === 'r') restartButton.click();
   const towerIndex = Number(event.key) - 1;
   const tower = Object.values(towerTypes)[towerIndex];
   if (tower) { state.selectedTowerType = tower.key; state.selectedTowerId = null; renderShop(); renderSelectedTower(); announce(`${tower.name} seleccionada.`); }
 });
 if (volumeControl) volumeControl.value = Math.round(soundEngine.volume * 100);
-if (muteAudioButton) muteAudioButton.textContent = soundEngine.enabled ? 'Silenciar audio' : 'Activar audio';
 if (musicMixSelect) musicMixSelect.value = soundEngine.musicMix;
 if (musicVolumeControl) musicVolumeControl.value = Math.round(soundEngine.musicVolume * 100);
 if (musicToggleButton) {
-  musicToggleButton.textContent = soundEngine.musicEnabled ? 'Pausar música' : 'Activar música';
+  musicToggleButton.textContent = soundEngine.musicEnabled ? 'Silenciar' : 'Activar música';
   musicToggleButton.setAttribute('aria-pressed', String(soundEngine.musicEnabled));
 }
 if (reducedMotionInput) reducedMotionInput.checked = state.reducedMotion;
