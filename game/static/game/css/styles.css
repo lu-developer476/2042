@@ -2289,15 +2289,16 @@ body.game-page .node-command-popover .stat-list {
 }
 
 
-/* Keep pause, end-run and speed controls on one horizontal row. */
+/* Stack the match controls and keep sound and music in one audio panel. */
 body.game-page .board-controls .controls-row-right {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
 }
 
 body.game-page .board-controls .controls-row-right > #pause-game,
 body.game-page .board-controls .controls-row-right > #end-run,
 body.game-page .board-controls .controls-row-right > #speed-toggle {
-  grid-row: 1;
+  grid-column: 1 / -1;
+  grid-row: auto;
   min-width: 0;
 }
 
@@ -2312,5 +2313,20 @@ body.game-page .music-console legend {
 }
 
 body.game-page .music-console .volume-control {
+  grid-template-columns: auto minmax(0, 1fr);
+}
+
+body.game-page .audio-console {
   grid-template-columns: minmax(0, 1fr);
+}
+
+body.game-page .audio-console .volume-control {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-width: 0;
+}
+
+body.game-page .audio-console .volume-control input {
+  width: 100%;
+  min-width: 0;
 }
