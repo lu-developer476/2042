@@ -792,7 +792,7 @@ function resetState() {
   nodes = deepCloneNodes();
   closeNodeCommand();
   overlayMessage.classList.remove('hidden');
-  overlayMessage.innerHTML = '2042 // Simulación lista<br><small>Elegí un nombre y arrancá.</small>';
+  overlayMessage.textContent = 'Iniciar';
   nextWaveButton.disabled = true;
   pauseButton.disabled = true;
   saveStageButton.disabled = true;
