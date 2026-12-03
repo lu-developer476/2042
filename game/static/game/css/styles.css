@@ -83,7 +83,7 @@ button, input { font: inherit; }
 .brand-kicker, .eyebrow { color: var(--cyan); font-size: 0.72rem; letter-spacing: 0.24em; text-transform: uppercase; }
 .brand-title { font-size: clamp(1rem, 1.4vw, 1.3rem); font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .navbar-links, .navbar-status-menu, .preference-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
-.navbar-links { justify-self: center; width: max-content; max-width: 100%; justify-content: center; padding: 8px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255,255,255,0.05); }
+.navbar-links { justify-self: stretch; width: 100%; min-width: 0; max-width: none; justify-content: center; flex-wrap: nowrap; padding: 8px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255,255,255,0.05); }
 .navbar-links a, .navbar-dialog-trigger, .navbar-status-trigger, .side-nav a { color: var(--muted); font-weight: 700; padding: 8px 12px; border-radius: 999px; }
 .navbar-dialog-trigger { border: 0; background: transparent; cursor: pointer; }
 .navbar-status-trigger { display: grid; gap: 3px; list-style: none; cursor: pointer; user-select: none; min-width: min(100%, 320px); }
@@ -1995,14 +1995,14 @@ body.game-page .board-controls .controls-row .button {
   white-space: normal;
 }
 
-body.game-page .board-controls .controls-row-right > .microcopy,
+body.game-page .board-controls .controls-row-left > .microcopy,
 body.game-page .board-controls .controls-row-right > .volume-control,
 body.game-page .board-controls .controls-row-right > .music-console {
   grid-column: 1 / -1;
   min-width: 0;
 }
 
-body.game-page .board-controls .controls-row-right > .microcopy {
+body.game-page .board-controls .controls-row-left > .microcopy {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2338,20 +2338,20 @@ body.game-page .node-command-popover .stat-list {
 }
 
 
-/* Stack the match controls and keep sound and music in one audio panel. */
+/* Stack match controls on the left and keep sound and music in one audio panel. */
 body.game-page .board-controls .controls-row-right {
   grid-template-columns: minmax(0, 1fr);
 }
 
-body.game-page .board-controls .controls-row-right > #pause-game,
-body.game-page .board-controls .controls-row-right > #end-run,
-body.game-page .board-controls .controls-row-right > #speed-toggle {
+body.game-page .board-controls .controls-row-left > #pause-game,
+body.game-page .board-controls .controls-row-left > #end-run,
+body.game-page .board-controls .controls-row-left > #speed-toggle {
   grid-column: 1 / -1;
   grid-row: auto;
   min-width: 0;
 }
 
-body.game-page .board-controls .controls-row-right > .microcopy,
+body.game-page .board-controls .controls-row-left > .microcopy,
 body.game-page .board-controls .controls-row-right > .volume-control,
 body.game-page .board-controls .controls-row-right > .music-console {
   grid-column: 1 / -1;
@@ -2436,8 +2436,8 @@ body.game-page .audio-panel-title {
 }
 
 
-/* Place the expandable defense status card beneath the left-side restart control. */
-body.game-page .board-controls .controls-row-left > .navbar-status-menu {
+/* Place the expandable defense status card in the right-side controls. */
+body.game-page .board-controls .controls-row-right > .navbar-status-menu {
   display: block;
   position: relative;
   width: 100%;
@@ -2448,7 +2448,7 @@ body.game-page .board-controls .controls-row-left > .navbar-status-menu {
   background: rgba(255, 255, 255, 0.05);
 }
 
-body.game-page .board-controls .controls-row-left .navbar-status-trigger {
+body.game-page .board-controls .controls-row-right .navbar-status-trigger {
   display: grid;
   width: 100%;
   min-width: 0;
@@ -2457,14 +2457,14 @@ body.game-page .board-controls .controls-row-left .navbar-status-trigger {
   white-space: normal;
 }
 
-body.game-page .board-controls .controls-row-left .navbar-status-trigger strong {
+body.game-page .board-controls .controls-row-right .navbar-status-trigger strong {
   white-space: normal;
   font-size: 0.72rem;
   line-height: 1.3;
   overflow-wrap: anywhere;
 }
 
-body.game-page .board-controls .controls-row-left .navbar-status-panel {
+body.game-page .board-controls .controls-row-right .navbar-status-panel {
   position: static;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2481,16 +2481,70 @@ body.game-page .board-controls .controls-row-left .navbar-status-panel {
   box-shadow: none;
 }
 
-body.game-page .board-controls .controls-row-left .navbar-status-panel .side-label {
+body.game-page .board-controls .controls-row-right .navbar-status-panel .side-label {
   font-size: 0.58rem;
 }
 
-body.game-page .board-controls .controls-row-left .navbar-status-panel strong {
+body.game-page .board-controls .controls-row-right .navbar-status-panel strong {
   font-size: 0.68rem;
 }
 
 @media (max-width: 960px) {
-  body.game-page .board-controls .controls-row-left > .navbar-status-menu {
+  body.game-page .board-controls .controls-row-right > .navbar-status-menu {
     width: 100%;
+  }
+}
+
+
+/* Allow the navbar navigation panel to fill the space between brand and preferences. */
+body.game-page .navbar-links {
+  justify-self: stretch;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+}
+
+body.game-page .navbar-links > a,
+body.game-page .navbar-links > button {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+/* Keep the Defense panel in the right rail with the audio controls. */
+body.game-page .board-controls .controls-row-right > .navbar-status-menu {
+  grid-column: 1 / -1;
+  display: block;
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+body.game-page .board-controls .controls-row-right .navbar-status-panel {
+  position: static;
+}
+
+/* Keep the reduced-motion control aligned with the left-hand button stack. */
+body.game-page .board-controls .controls-row-left > .microcopy {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 0.7rem;
+  line-height: 1.25;
+}
+
+
+@media (max-width: 720px) {
+  body.game-page .navbar-links > a,
+  body.game-page .navbar-links > button {
+    white-space: normal;
+    font-size: 0.76rem;
+    padding-inline: 4px;
   }
 }
