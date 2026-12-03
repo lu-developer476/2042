@@ -1731,6 +1731,12 @@ summary,
   width: 100%;
 }
 
+.guide-dialog-title {
+  justify-self: center;
+  margin: 0;
+  text-align: center;
+}
+
 .guide-tabs {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1778,7 +1784,14 @@ summary,
   background: rgba(109, 242, 255, .05);
 }
 
+.guide-enemy-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
 .guide-enemy-grid article {
+  flex: 0 0 calc((100% - 24px) / 4);
   border-left: 3px solid var(--accent);
   background: rgba(255, 94, 142, .06);
 }
@@ -1817,15 +1830,12 @@ summary,
   text-align: center;
 }
 
-.guide-enemy-grid article:nth-child(5) { grid-column: 2 / span 3; }
-.guide-enemy-grid article:nth-child(6) { grid-column: 6 / span 3; }
-.guide-enemy-grid article:nth-child(7) { grid-column: 10 / span 3; }
-
 @media (max-width: 560px) {
   .guide-dialog { max-height: calc(100dvh - 20px); overflow-y: auto; }
 
   .guide-items,
   .guide-enemy-grid {
+    display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
     gap: 7px;
     margin: 10px 0;
@@ -1915,13 +1925,6 @@ body.game-page .app-shell {
   gap: clamp(7px, 0.8vw, 12px);
   padding: clamp(8px, 1vw, 14px);
   overflow: hidden;
-}
-
-body.game-page .navbar {
-  min-height: 64px;
-  grid-template-columns: max-content minmax(0, 1fr) max-content;
-  gap: clamp(8px, 0.8vw, 14px);
-  padding: 8px 12px;
 }
 
 body.game-page .navbar-status-panel {
@@ -2232,24 +2235,6 @@ body.game-page .node-command-popover .stat-list {
   display: none;
 }
 
-@media (min-width: 961px) and (max-width: 1200px) {
-  body.game-page .navbar {
-    grid-template-columns: max-content minmax(0, 1fr) max-content;
-    gap: 7px;
-  }
-
-  body.game-page .navbar-links {
-    gap: 4px;
-    padding: 5px;
-  }
-
-  body.game-page .navbar-links a,
-  body.game-page .navbar-dialog-trigger {
-    padding: 7px 8px;
-    font-size: 0.82rem;
-  }
-}
-
 @media (min-width: 961px) and (max-height: 760px) {
   body.game-page .app-shell {
     gap: 6px;
@@ -2512,20 +2497,6 @@ body.game-page .board-controls .controls-row-right .navbar-status-panel strong {
 }
 
 
-/* Allow the navbar navigation panel to fill the space between brand and preferences. */
-body.game-page .navbar-links {
-  justify-self: stretch;
-  width: 100%;
-  min-width: 0;
-  max-width: none;
-}
-
-body.game-page .navbar-links > a,
-body.game-page .navbar-links > button {
-  flex: 0 0 auto;
-  white-space: nowrap;
-}
-
 /* Keep the Defense panel in the right rail with the audio controls. */
 body.game-page .board-controls .controls-row-right > .navbar-status-menu {
   grid-column: 1 / -1;
@@ -2562,15 +2533,6 @@ body.game-page .music-console .audio-utility-control {
   line-height: 1.2;
 }
 
-
-@media (max-width: 720px) {
-  body.game-page .navbar-links > a,
-  body.game-page .navbar-links > button {
-    white-space: normal;
-    font-size: 0.76rem;
-    padding-inline: 4px;
-  }
-}
 
 
 /* Distribute navigation actions evenly across their available container width. */
