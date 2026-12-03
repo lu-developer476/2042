@@ -1995,14 +1995,14 @@ body.game-page .board-controls .controls-row .button {
   white-space: normal;
 }
 
-body.game-page .board-controls .controls-row-right > .microcopy,
+body.game-page .board-controls .controls-row-left > .microcopy,
 body.game-page .board-controls .controls-row-right > .volume-control,
 body.game-page .board-controls .controls-row-right > .music-console {
   grid-column: 1 / -1;
   min-width: 0;
 }
 
-body.game-page .board-controls .controls-row-right > .microcopy {
+body.game-page .board-controls .controls-row-left > .microcopy {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2338,20 +2338,20 @@ body.game-page .node-command-popover .stat-list {
 }
 
 
-/* Stack the match controls and keep sound and music in one audio panel. */
+/* Stack match controls on the left and keep sound and music in one audio panel. */
 body.game-page .board-controls .controls-row-right {
   grid-template-columns: minmax(0, 1fr);
 }
 
-body.game-page .board-controls .controls-row-right > #pause-game,
-body.game-page .board-controls .controls-row-right > #end-run,
-body.game-page .board-controls .controls-row-right > #speed-toggle {
+body.game-page .board-controls .controls-row-left > #pause-game,
+body.game-page .board-controls .controls-row-left > #end-run,
+body.game-page .board-controls .controls-row-left > #speed-toggle {
   grid-column: 1 / -1;
   grid-row: auto;
   min-width: 0;
 }
 
-body.game-page .board-controls .controls-row-right > .microcopy,
+body.game-page .board-controls .controls-row-left > .microcopy,
 body.game-page .board-controls .controls-row-right > .volume-control,
 body.game-page .board-controls .controls-row-right > .music-console {
   grid-column: 1 / -1;
@@ -2436,7 +2436,7 @@ body.game-page .audio-panel-title {
 }
 
 
-/* Place the expandable defense status card beneath the left-side restart control. */
+/* Place the expandable defense status card in the right-side controls. */
 body.game-page .board-controls .controls-row-right > .navbar-status-menu {
   display: block;
   position: relative;
