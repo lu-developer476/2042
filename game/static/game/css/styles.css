@@ -2538,3 +2538,13 @@ body.game-page .board-controls .controls-row-left > .microcopy {
   font-size: 0.7rem;
   line-height: 1.25;
 }
+
+
+@media (max-width: 720px) {
+  body.game-page .navbar-links > a,
+  body.game-page .navbar-links > button {
+    white-space: normal;
+    font-size: 0.76rem;
+    padding-inline: 4px;
+  }
+}
