@@ -1972,7 +1972,7 @@ body.game-page .board-controls .controls-row {
   margin: 0;
 }
 
-body.game-page .board-controls .controls-row-right {
+body.game-page .board-controls .controls-row-left {
   grid-column: 1;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
