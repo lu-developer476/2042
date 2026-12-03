@@ -89,6 +89,23 @@
         </section>
       </section>
     </dialog>
+    <script>
+      document.querySelectorAll('.guide-tab').forEach((button) => {
+        button.addEventListener('click', () => {
+          const targetId = button.dataset.guidePanel;
+          document.querySelectorAll('.guide-panel').forEach((panel) => {
+            panel.classList.toggle('hidden', panel.id !== targetId);
+          });
+          document.querySelectorAll('.guide-tab').forEach((tab) => {
+            const active = tab === button;
+            tab.classList.toggle('primary', active);
+            tab.classList.toggle('ghost', !active);
+            tab.setAttribute('aria-pressed', String(active));
+          });
+          document.querySelector('.guide-tip')?.classList.toggle('hidden', targetId !== 'guide-items-panel');
+        });
+      });
+    </script>
 
     <main class="page-shell">
       {% block content %}{% endblock %}
