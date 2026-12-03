@@ -2,9 +2,7 @@
 {% load static %}
 {% block body_class %}game-page{% endblock %}
 {% block title %}Tower Defense{% endblock %}
-{% block nav_play %}
-<button class="navbar-dialog-trigger" type="button" data-dialog-target="play-dialog" aria-haspopup="dialog" data-i18n="navPlay">Nueva partida</button>
-{% endblock %}
+{% block nav_play %}{% endblock %}
 {% block content %}
 <section class="game-layout" aria-label="Interfaz principal del juego">
   <aside class="sidebar command-sidebar" aria-label="Consola lateral de comando">
@@ -83,6 +81,7 @@
     <section class="board-controls" aria-label="Controles de partida">
       <h3>Controles</h3>
       <div class="controls-row controls-row-left">
+        <button class="button ghost board-new-game" type="button" data-dialog-target="play-dialog" aria-haspopup="dialog" data-i18n="navPlay">Nueva Partida</button>
         <button id="next-wave" class="button primary" disabled data-i18n="startWave">Iniciar oleada</button>
         <button id="save-stage" class="button ghost" disabled>Guardar etapa</button>
         <button id="restart-game" class="button danger" data-i18n="restart">Reiniciar</button>

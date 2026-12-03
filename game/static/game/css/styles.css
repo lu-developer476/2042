@@ -66,7 +66,7 @@ button, input { font: inherit; }
   position: relative;
   z-index: 100;
   display: grid;
-  grid-template-columns: minmax(220px, 0.9fr) auto minmax(250px, 0.9fr) auto;
+  grid-template-columns: max-content minmax(0, 1fr) max-content max-content;
   align-items: center;
   gap: 18px;
   padding: 10px 14px;
@@ -83,7 +83,7 @@ button, input { font: inherit; }
 .brand-kicker, .eyebrow { color: var(--cyan); font-size: 0.72rem; letter-spacing: 0.24em; text-transform: uppercase; }
 .brand-title { font-size: clamp(1rem, 1.4vw, 1.3rem); font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .navbar-links, .navbar-status-menu, .preference-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
-.navbar-links { justify-content: center; padding: 8px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255,255,255,0.05); }
+.navbar-links { justify-self: center; width: max-content; max-width: 100%; justify-content: center; padding: 8px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255,255,255,0.05); }
 .navbar-links a, .navbar-dialog-trigger, .navbar-status-trigger, .side-nav a { color: var(--muted); font-weight: 700; padding: 8px 12px; border-radius: 999px; }
 .navbar-dialog-trigger { border: 0; background: transparent; cursor: pointer; }
 .navbar-status-trigger { display: grid; gap: 3px; list-style: none; cursor: pointer; user-select: none; min-width: min(100%, 320px); }
@@ -1807,14 +1807,22 @@ summary,
 .guide-enemies > .microcopy { margin: 0; text-align: center; }
 .guide-enemy-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: 10px;
   margin: 14px 0;
 }
-.guide-enemy-grid article:nth-child(5) { grid-column: 2; }
-.guide-enemy-grid article:nth-child(6) { grid-column: 3; }
-.guide-enemy-grid article:nth-child(7) { grid-column: 4; }
-.guide-enemy-grid article { padding: 12px; border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 10px; background: rgba(255, 94, 142, .06); text-align: center; }
+.guide-enemy-grid article {
+  grid-column: span 3;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: 10px;
+  background: rgba(255, 94, 142, .06);
+  text-align: center;
+}
+.guide-enemy-grid article:nth-child(5) { grid-column: 2 / span 3; }
+.guide-enemy-grid article:nth-child(6) { grid-column: 6 / span 3; }
+.guide-enemy-grid article:nth-child(7) { grid-column: 10 / span 3; }
 .guide-enemy-grid p { margin: 6px 0 0; color: var(--muted); font-size: .84rem; line-height: 1.35; }
 .guide-enemy-grid span { display: block; }
 
@@ -1825,6 +1833,7 @@ summary,
     gap: 7px;
     margin: 10px 0;
   }
+  .guide-enemy-grid article,
   .guide-enemy-grid article:nth-child(5),
   .guide-enemy-grid article:nth-child(6),
   .guide-enemy-grid article:nth-child(7) { grid-column: auto; }
@@ -1894,7 +1903,7 @@ body.game-page .app-shell {
 
 body.game-page .navbar {
   min-height: 64px;
-  grid-template-columns: minmax(190px, 0.8fr) auto minmax(220px, 0.9fr) auto;
+  grid-template-columns: max-content minmax(0, 1fr) max-content max-content;
   gap: clamp(8px, 0.8vw, 14px);
   padding: 8px 12px;
 }
@@ -2209,7 +2218,7 @@ body.game-page .node-command-popover .stat-list {
 
 @media (min-width: 961px) and (max-width: 1200px) {
   body.game-page .navbar {
-    grid-template-columns: minmax(150px, 0.7fr) auto minmax(180px, 0.7fr) auto;
+    grid-template-columns: max-content minmax(0, 1fr) max-content max-content;
     gap: 7px;
   }
 
@@ -2423,5 +2432,5 @@ body.game-page .audio-panel-title {
 }
 
 .ranking-page .navbar {
-  grid-template-columns: minmax(220px, 1fr) auto auto;
+  grid-template-columns: max-content minmax(0, 1fr) max-content;
 }
