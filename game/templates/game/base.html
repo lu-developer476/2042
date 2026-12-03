@@ -57,14 +57,20 @@
       <section class="card dialog-card guide-dialog-card" aria-label="Guía de campo: ítems y enemigos">
         <button class="dialog-close" type="button" data-dialog-close aria-label="Cerrar">×</button>
         <h2>Guía de campo</h2>
-        <p class="microcopy">Hacé clic en los ítems que aparezcan en el tablero antes de que un enemigo los alcance. Ambos bandos pueden aprovecharlos.</p>
-        <div class="guide-items">
+        <div class="guide-tabs" role="group" aria-label="Secciones de la guía">
+          <button class="button primary guide-tab" type="button" data-guide-panel="guide-items-panel" aria-pressed="true">Ítems</button>
+          <button class="button ghost guide-tab" type="button" data-guide-panel="guide-enemies-panel" aria-pressed="false">Enemigos</button>
+        </div>
+        <section id="guide-items-panel" class="guide-panel" aria-label="Ítems del tablero">
+          <p class="microcopy">Hacé clic en los ítems que aparezcan en el tablero antes de que un enemigo los alcance. Ambos bandos pueden aprovecharlos.</p>
+          <div class="guide-items">
           <article><strong>¢ Cápsula de créditos</strong><p><span>Jugador: +65c.</span><span>Enemigo: recibe +25c al ser destruido.</span></p></article>
           <article><strong>+ Nano-reparador</strong><p><span>Jugador: repara 3 HP del Core.</span><span>Enemigo: recupera 35 HP.</span></p></article>
           <article><strong>⚡ Celda de sobrecarga</strong><p><span>Jugador: acelera todas las torres 7 s.</span><span>Enemigo: gana velocidad 5 s.</span></p></article>
           <article><strong>◈ Escudo prismático</strong><p><span>Jugador: añade 4 HP temporales al Core.</span><span>Enemigo: obtiene 40 de escudo.</span></p></article>
-        </div>
-        <section class="guide-enemies" aria-labelledby="guide-enemies-title">
+          </div>
+        </section>
+        <section id="guide-enemies-panel" class="guide-panel guide-enemies hidden" aria-labelledby="guide-enemies-title">
           <h3 id="guide-enemies-title">Amenazas enemigas</h3>
           <p class="microcopy">Las cifras son valores base; la vida, velocidad, daño y refuerzos crecen procedimentalmente en cada etapa según la dificultad.</p>
           <div class="guide-enemy-grid">
@@ -77,9 +83,27 @@
             <article><strong>✹ Overseer</strong><p>520 HP · 24 vel. · 5 daño.<span>Jefe pesado con fuego contra torres.</span></p></article>
           </div>
         </section>
-        <p class="microcopy"><strong>Consejo:</strong> los ítems aparecen entre oleadas y durante los combates; tomalos con un clic. Al pasar de etapa, vigilá las nuevas entradas superior e inferior y construí en los nuevos nodos.</p>
+        </section>
+        <p class="microcopy guide-tip"><strong>Consejo:</strong> los ítems aparecen entre oleadas y durante los combates; tomalos con un clic. Al pasar de etapa, vigilá las nuevas entradas superior e inferior y construí en los nuevos nodos.</p>
       </section>
     </dialog>
+    <script>
+      document.querySelectorAll('.guide-tab').forEach((button) => {
+        button.addEventListener('click', () => {
+          const targetId = button.dataset.guidePanel;
+          document.querySelectorAll('.guide-panel').forEach((panel) => {
+            panel.classList.toggle('hidden', panel.id !== targetId);
+          });
+          document.querySelectorAll('.guide-tab').forEach((tab) => {
+            const active = tab === button;
+            tab.classList.toggle('primary', active);
+            tab.classList.toggle('ghost', !active);
+            tab.setAttribute('aria-pressed', String(active));
+          });
+          document.querySelector('.guide-tip')?.classList.toggle('hidden', targetId !== 'guide-items-panel');
+        });
+      });
+    </script>
 
     <main class="page-shell">
       {% block content %}{% endblock %}
