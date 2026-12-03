@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="{% static 'game/css/styles.css' %}">
   {% block extra_css %}{% endblock %}
 </head>
-<body>
+<body class="{% block body_class %}{% endblock %}">
   <div class="app-shell">
     <nav class="navbar" aria-label="Navegación principal">
       <a class="brand" href="{% url 'home' %}">
