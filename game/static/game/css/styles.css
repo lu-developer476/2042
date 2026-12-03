@@ -2428,7 +2428,28 @@ body.game-page .audio-panel-title {
 }
 
 .ranking-page .navbar {
+  min-height: 74px;
   grid-template-columns: max-content minmax(0, 1fr) max-content;
+}
+
+.ranking-page .site-footer {
+  align-self: stretch;
+  padding: 6px 12px;
+  font-size: clamp(0.66rem, 0.72vw, 0.78rem);
+  line-height: 1.2;
+}
+
+@media (max-width: 960px) {
+  .ranking-page .navbar {
+    min-height: 0;
+  }
+}
+
+@media (min-width: 961px) and (max-height: 760px) {
+  .ranking-page .site-footer {
+    padding-block: 4px;
+    font-size: 0.64rem;
+  }
 }
 
 
