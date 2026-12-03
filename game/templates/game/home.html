@@ -87,8 +87,8 @@
         <button id="restart-game" class="button danger" data-i18n="restart">Reiniciar</button>
         <button id="pause-game" class="button ghost" disabled data-i18n="pause">Pausar</button>
         <button id="end-run" class="button danger" disabled>Finalizar partida</button>
-        <button id="speed-toggle" class="button ghost" data-i18n="speedToggle">Velocidad x2</button>
-        <label class="microcopy"><input id="reduced-motion" type="checkbox" /> Reducir movimiento</label>
+
+
       </div>
       <div class="controls-row controls-row-right">
         <details class="navbar-status-menu">
@@ -113,6 +113,8 @@
         <section class="music-console audio-console" aria-label="Controles de audio">
           <h3 class="audio-console-title">AUDIO</h3>
           <label class="volume-control" for="volume-control"><span>Sonido</span><input id="volume-control" type="range" min="0" max="100" step="5" value="70" /></label>
+          <button id="speed-toggle" class="button ghost audio-speed-toggle" data-i18n="speedToggle">Velocidad x2</button>
+          <label class="microcopy audio-utility-control"><input id="reduced-motion" type="checkbox" /> Reducir movimiento</label>
           <select id="music-mix" class="input" aria-label="Elegir mezcla musical">
             <option value="house">House</option><option value="techno">Techno</option><option value="phunk">Phunk</option><option value="cyberpunk" selected>Cyberpunk</option><option value="dubstep">Dubstep</option>
           </select>
