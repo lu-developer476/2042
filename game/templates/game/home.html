@@ -112,15 +112,19 @@
         </details>
         <section class="music-console audio-console" aria-label="Controles de audio">
           <h3 class="audio-console-title">AUDIO</h3>
-          <label class="volume-control" for="volume-control"><span>Sonido</span><input id="volume-control" type="range" min="0" max="100" step="5" value="70" /></label>
-          <button id="speed-toggle" class="button ghost audio-speed-toggle" data-i18n="speedToggle">Velocidad x2</button>
-          <label class="microcopy audio-utility-control"><input id="reduced-motion" type="checkbox" /> Reducir movimiento</label>
-          <select id="music-mix" class="input" aria-label="Elegir mezcla musical">
-            <option value="house">House</option><option value="techno">Techno</option><option value="phunk">Phunk</option><option value="cyberpunk" selected>Cyberpunk</option><option value="dubstep">Dubstep</option>
-          </select>
-          <button id="music-toggle" class="button ghost" type="button" aria-pressed="true">Silenciar</button>
-          <label class="volume-control" for="music-volume"><span class="sr-only">Volumen de música</span><input id="music-volume" type="range" min="0" max="100" step="5" value="55" /></label>
-          <p class="microcopy">Loops sintetizados en tiempo real: sin archivos ni licencias externas.</p>
+          <div class="audio-settings-group" aria-label="Configuración de sonido">
+            <label class="volume-control" for="volume-control"><span>Sonido</span><input id="volume-control" type="range" min="0" max="100" step="5" value="70" /></label>
+            <select id="music-mix" class="input" aria-label="Elegir mezcla musical">
+              <option value="house">House</option><option value="techno">Techno</option><option value="phunk">Phunk</option><option value="cyberpunk" selected>Cyberpunk</option><option value="dubstep">Dubstep</option>
+            </select>
+            <button id="music-toggle" class="button ghost" type="button" aria-pressed="true">Silenciar</button>
+            <label class="volume-control" for="music-volume"><span class="sr-only">Volumen de música</span><input id="music-volume" type="range" min="0" max="100" step="5" value="55" /></label>
+            <p class="microcopy">Loops sintetizados en tiempo real: sin archivos ni licencias externas.</p>
+          </div>
+          <div class="audio-utility-group" aria-label="Controles de velocidad y movimiento">
+            <button id="speed-toggle" class="button ghost audio-speed-toggle" data-i18n="speedToggle">Velocidad x2</button>
+            <label class="microcopy audio-utility-control"><input id="reduced-motion" type="checkbox" /> Reducir movimiento</label>
+          </div>
         </section>
       </div>
     </section>
