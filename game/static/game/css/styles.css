@@ -1730,6 +1730,27 @@ summary,
 .guide-dialog-card > :not(.dialog-close) {
   width: 100%;
 }
+
+.guide-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 8px 0 14px;
+}
+
+.guide-tabs .guide-tab {
+  width: 100%;
+  min-width: 0;
+}
+
+.guide-tab-panel {
+  width: 100%;
+  min-width: 0;
+}
+
+.guide-tab-panel[hidden] {
+  display: none !important;
+}
 .guide-items { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 18px 0; }
 .guide-items article { padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: rgba(109,242,255,.05); }
 .guide-items p { color: var(--muted); margin: 7px 0 0; line-height: 1.45; font-size: .9rem; }
@@ -1809,12 +1830,16 @@ summary,
   background: rgba(155, 108, 255, 0.08);
 }
 
-.music-console legend {
-  padding: 0 5px;
+.audio-console-title {
+  grid-column: 1 / -1;
+  width: 100%;
+  margin: 0;
+  padding: 0 2px 4px;
   color: var(--cyan);
   font-family: 'Orbitron', sans-serif;
   font-size: 0.7rem;
   letter-spacing: 0.08em;
+  text-align: center;
   text-transform: uppercase;
 }
 
@@ -1988,7 +2013,7 @@ body.game-page .music-console {
   padding: 8px;
 }
 
-body.game-page .music-console legend,
+body.game-page .audio-console-title,
 body.game-page .music-console > label:not(.volume-control),
 body.game-page .music-console #music-mix,
 body.game-page .music-console #music-toggle,
@@ -2308,7 +2333,7 @@ body.game-page .board-controls .controls-row-right > .music-console {
   grid-column: 1 / -1;
 }
 
-body.game-page .music-console legend {
+body.game-page .audio-console-title {
   grid-column: 1 / -1;
 }
 
