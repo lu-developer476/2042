@@ -642,6 +642,11 @@ class CoreInterceptor {
   }
 
   update(dt) {
+    if (this.exploding) {
+      this.explosionTimer -= dt;
+      return this.explosionTimer > 0;
+    }
+
     if (this.target) {
       if (!state.enemies.includes(this.target)) return false;
 
@@ -663,7 +668,11 @@ class CoreInterceptor {
         createFloatingText(target.x, target.y - 22, `-${damage} IMPACTO`, '#6df2ff');
         soundEngine.play('hit');
         if (target.hp <= 0) destroyEnemy(target);
-        return false;
+        this.target = null;
+        this.exploding = true;
+        this.explosionDuration = 0.35;
+        this.explosionTimer = this.explosionDuration;
+        return true;
       }
       return true;
     }
@@ -707,6 +716,24 @@ class CoreInterceptor {
   draw() {
     ctx.save();
     ctx.translate(this.x, this.y);
+
+    if (this.exploding) {
+      const progress = 1 - (this.explosionTimer / this.explosionDuration);
+      ctx.strokeStyle = `rgba(109, 242, 255, ${1 - progress})`;
+      ctx.lineWidth = 4 * (1 - progress) + 1;
+      ctx.shadowColor = '#6df2ff';
+      ctx.shadowBlur = 18;
+      ctx.beginPath();
+      ctx.arc(0, 0, 6 + progress * 30, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.fillStyle = `rgba(255, 255, 255, ${(1 - progress) * 0.45})`;
+      ctx.beginPath();
+      ctx.arc(0, 0, 3 + progress * 8, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+      return;
+    }
+
     ctx.rotate(this.rotation);
     ctx.fillStyle = '#ffffff';
     ctx.shadowColor = '#6df2ff';
