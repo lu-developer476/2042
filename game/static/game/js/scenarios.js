@@ -19,10 +19,6 @@ export const scenarios = [
       { id: 5, x: 610, y: 260, occupied: null }, { id: 6, x: 710, y: 420, occupied: null },
       { id: 7, x: 870, y: 300, occupied: null }, { id: 8, x: 265, y: 450, occupied: null },
     ],
-    props: [
-      { type: 'dock', x: 40, y: 360, w: 110, h: 52 }, { type: 'antenna', x: 840, y: 105, h: 84 },
-      { type: 'reactor', x: 585, y: 455, r: 26 },
-    ],
   },
   {
     key: 'ember-wastes',
@@ -48,10 +44,6 @@ export const scenarios = [
       { id: 5, x: 585, y: 430, occupied: null }, { id: 6, x: 760, y: 330, occupied: null },
       { id: 7, x: 880, y: 155, occupied: null }, { id: 8, x: 665, y: 205, occupied: null },
     ],
-    props: [
-      { type: 'crystal', x: 95, y: 95, r: 30 }, { type: 'crystal', x: 475, y: 475, r: 24 },
-      { type: 'antenna', x: 900, y: 360, h: 70 },
-    ],
   },
   {
     key: 'aurora-ruins',
@@ -72,10 +64,6 @@ export const scenarios = [
       { id: 3, x: 350, y: 160, occupied: null }, { id: 4, x: 500, y: 330, occupied: null },
       { id: 5, x: 605, y: 125, occupied: null }, { id: 6, x: 725, y: 320, occupied: null },
       { id: 7, x: 850, y: 410, occupied: null }, { id: 8, x: 805, y: 205, occupied: null },
-    ],
-    props: [
-      { type: 'reactor', x: 80, y: 455, r: 30 }, { type: 'dock', x: 430, y: 430, w: 135, h: 42 },
-      { type: 'crystal', x: 875, y: 95, r: 28 },
     ],
   },
 
@@ -98,10 +86,6 @@ export const scenarios = [
       { id: 3, x: 330, y: 390, occupied: null }, { id: 4, x: 475, y: 120, occupied: null },
       { id: 5, x: 575, y: 300, occupied: null }, { id: 6, x: 700, y: 405, occupied: null },
       { id: 7, x: 865, y: 330, occupied: null }, { id: 8, x: 740, y: 145, occupied: null },
-    ],
-    props: [
-      { type: 'antenna', x: 70, y: 370, h: 82 }, { type: 'reactor', x: 885, y: 115, r: 28 },
-      { type: 'dock', x: 410, y: 450, w: 128, h: 44 },
     ],
   },
   {
@@ -127,10 +111,6 @@ export const scenarios = [
       { id: 3, x: 315, y: 455, occupied: null }, { id: 4, x: 445, y: 340, occupied: null },
       { id: 5, x: 565, y: 135, occupied: null }, { id: 6, x: 690, y: 330, occupied: null },
       { id: 7, x: 835, y: 200, occupied: null }, { id: 8, x: 870, y: 390, occupied: null },
-    ],
-    props: [
-      { type: 'crystal', x: 115, y: 440, r: 28 }, { type: 'reactor', x: 520, y: 65, r: 24 },
-      { type: 'dock', x: 700, y: 45, w: 120, h: 38 },
     ],
   },
 ];
