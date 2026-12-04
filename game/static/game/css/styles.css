@@ -1576,7 +1576,8 @@ body.game-page .core-abilities.ability-help {
 
 body.game-page .core-abilities.ability-help > .ability-card {
   display: grid;
-  grid-template-rows: auto 1fr;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto;
   align-content: start;
   justify-items: stretch;
   gap: 10px;
