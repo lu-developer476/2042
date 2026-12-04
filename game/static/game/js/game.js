@@ -694,7 +694,7 @@ class CoreInterceptor {
 
     if (collision) {
       this.target = collision.enemy;
-      this.target.immobilizeTimer = Math.max(this.target.immobilizeTimer, 5);
+      this.target.immobilizeTimer = Math.max(this.target.immobilizeTimer, 5 + dt);
       this.detonationTimer = 5;
       this.x = this.target.x;
       this.y = this.target.y;
