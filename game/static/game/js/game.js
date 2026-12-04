@@ -636,35 +636,72 @@ class CoreInterceptor {
     this.x = route[this.pathIndex].x;
     this.y = route[this.pathIndex].y;
     this.speed = 124;
-    this.damage = 20;
-    this.range = 86;
-    this.cooldown = 0;
     this.rotation = Math.PI;
+    this.target = null;
+    this.detonationTimer = 0;
   }
 
   update(dt) {
-    if (this.cooldown > 0) this.cooldown -= dt;
-    const target = state.enemies.reduce((closest, enemy) => {
-      const distance = Math.hypot(enemy.x - this.x, enemy.y - this.y);
-      return distance <= this.range && (!closest || distance < closest.distance) ? { enemy, distance } : closest;
-    }, null);
-    if (target && this.cooldown <= 0) {
-      this.rotation = Math.atan2(target.enemy.y - this.y, target.enemy.x - this.x);
-      fireInterceptorProjectile(this, target.enemy);
-      this.cooldown = 0.65;
+    if (this.target) {
+      if (!state.enemies.includes(this.target)) return false;
+
+      this.x = this.target.x;
+      this.y = this.target.y;
+      this.detonationTimer -= dt;
+      if (this.detonationTimer <= 0) {
+        const target = this.target;
+        const damage = Math.max(1, Math.round(target.maxHp * 0.10));
+        let remainingDamage = damage;
+
+        if (target.shield > 0) {
+          const shieldDamage = Math.min(target.shield, remainingDamage);
+          target.shield -= shieldDamage;
+          remainingDamage -= shieldDamage;
+        }
+
+        target.hp -= remainingDamage;
+        createFloatingText(target.x, target.y - 22, `-${damage} IMPACTO`, '#6df2ff');
+        soundEngine.play('hit');
+        if (target.hp <= 0) destroyEnemy(target);
+        return false;
+      }
+      return true;
     }
+
     const next = this.path[this.pathIndex - 1];
     if (!next) return false;
+
     const dx = next.x - this.x;
     const dy = next.y - this.y;
     const distance = Math.hypot(dx, dy);
-    if (distance < 1) this.pathIndex -= 1;
-    else {
+    if (distance < 1) {
+      this.pathIndex -= 1;
+    } else {
       const step = this.speed * dt;
       this.rotation = Math.atan2(dy, dx);
       this.x += (dx / distance) * Math.min(step, distance);
       this.y += (dy / distance) * Math.min(step, distance);
     }
+
+    const collision = state.enemies.reduce((closest, enemy) => {
+      if (enemy.routeIndex !== this.routeIndex) return closest;
+      const enemyDistance = Math.hypot(enemy.x - this.x, enemy.y - this.y);
+      const collisionDistance = enemy.radius + 10;
+      return enemyDistance <= collisionDistance && (!closest || enemyDistance < closest.distance)
+        ? { enemy, distance: enemyDistance }
+        : closest;
+    }, null);
+
+    if (collision) {
+      this.target = collision.enemy;
+      this.target.immobilizeTimer = Math.max(this.target.immobilizeTimer, 5);
+      this.detonationTimer = 5;
+      this.x = this.target.x;
+      this.y = this.target.y;
+      this.rotation = Math.atan2(this.target.y - dy, this.target.x - dx);
+      createFloatingText(this.target.x, this.target.y - 22, 'INTERCEPTADO', '#6df2ff');
+    }
+
     return true;
   }
 
@@ -690,14 +727,6 @@ function fireProjectile(tower, target, damage, isShock = false) {
   projectile.slow = tower.slow || 0;
   state.projectiles.push(projectile);
 }
-
-function fireInterceptorProjectile(interceptor, target) {
-  soundEngine.play('shoot');
-  const projectile = new Projectile(interceptor.x, interceptor.y, target, interceptor.damage, false, 0, 'pulse');
-  projectile.color = '#6df2ff';
-  state.projectiles.push(projectile);
-}
-
 
 function applyBlastDamage(primaryTarget, damage, radius, attackType) {
   for (const enemy of [...state.enemies]) {
