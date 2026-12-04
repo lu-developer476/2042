@@ -261,6 +261,11 @@ button, input { font: inherit; }
 }
 .hidden { display: none; }
 
+/* Un nodo ocupado debe mostrar solo el panel de la torre instalada. */
+body.game-page .node-command-popover .tower-shop.hidden {
+  display: none;
+}
+
 .controls-row,
 .ability-row {
   display: flex;
