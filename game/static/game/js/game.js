@@ -19,6 +19,7 @@ const overlayMessage = document.getElementById('overlay-message');
 const towerShop = document.getElementById('tower-shop');
 const selectedTowerPanel = document.getElementById('selected-tower-panel');
 const nodeCommandPopover = document.getElementById('node-command-popover');
+const coreCommandPopover = document.getElementById('core-command-popover');
 const nodeCommandClose = document.getElementById('node-command-close');
 const nodeCommandKicker = document.getElementById('node-command-kicker');
 const nodeCommandTitle = document.getElementById('node-command-title');
@@ -1346,7 +1347,6 @@ function drawBattlefield() {
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 
   withWorldViewport(scenario, () => {
-    drawScenarioProps(scenario);
     drawGrid(scenario);
     drawPaths(scenario);
     drawNodes();
@@ -1406,54 +1406,6 @@ function drawPaths(scenario) {
   });
 }
 
-function drawScenarioProps(scenario) {
-  scenario.props.forEach((prop) => {
-    ctx.save();
-    ctx.shadowColor = scenario.palette.accent;
-    ctx.shadowBlur = 14;
-    if (prop.type === 'dock') {
-      ctx.fillStyle = 'rgba(255,255,255,0.05)';
-      ctx.strokeStyle = `${scenario.palette.accent}88`;
-      ctx.lineWidth = 2;
-      ctx.fillRect(prop.x, prop.y, prop.w, prop.h);
-      ctx.strokeRect(prop.x, prop.y, prop.w, prop.h);
-      for (let i = 12; i < prop.w; i += 24) {
-        ctx.beginPath();
-        ctx.moveTo(prop.x + i, prop.y);
-        ctx.lineTo(prop.x + i - 18, prop.y + prop.h);
-        ctx.stroke();
-      }
-    } else if (prop.type === 'antenna') {
-      ctx.strokeStyle = scenario.palette.accent;
-      ctx.lineWidth = 4;
-      ctx.beginPath();
-      ctx.moveTo(prop.x, prop.y);
-      ctx.lineTo(prop.x, prop.y + prop.h);
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.arc(prop.x, prop.y, 18, 0, Math.PI * 2);
-      ctx.stroke();
-    } else if (prop.type === 'reactor') {
-      ctx.fillStyle = `${scenario.palette.hazard}44`;
-      ctx.strokeStyle = scenario.palette.hazard;
-      ctx.beginPath();
-      ctx.arc(prop.x, prop.y, prop.r, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.stroke();
-    } else if (prop.type === 'crystal') {
-      ctx.fillStyle = `${scenario.palette.accent}55`;
-      ctx.beginPath();
-      ctx.moveTo(prop.x, prop.y - prop.r);
-      ctx.lineTo(prop.x + prop.r * 0.7, prop.y);
-      ctx.lineTo(prop.x, prop.y + prop.r);
-      ctx.lineTo(prop.x - prop.r * 0.7, prop.y);
-      ctx.closePath();
-      ctx.fill();
-    }
-    ctx.restore();
-  });
-}
-
 function drawNodes() {
   nodes.forEach((node) => {
     ctx.save();
@@ -1473,9 +1425,10 @@ function drawCore(scenario) {
   ctx.save();
   ctx.translate(core.x, core.y);
   ctx.beginPath();
-  ctx.fillStyle = 'rgba(255, 94, 142, 0.18)';
+  ctx.strokeStyle = 'rgba(109, 242, 255, 0.65)';
+  ctx.lineWidth = 3;
   ctx.arc(0, 0, CORE_OUTER_RADIUS, 0, Math.PI * 2);
-  ctx.fill();
+  ctx.stroke();
   ctx.beginPath();
   ctx.fillStyle = '#ffffff';
   ctx.arc(0, 0, CORE_INNER_RADIUS, 0, Math.PI * 2);
@@ -1563,6 +1516,13 @@ function closeNodeCommand() {
   window.I18N_2042?.closeDialog?.(nodeCommandPopover);
 }
 
+function openCoreCommand() {
+  closeNodeCommand();
+  soundEngine.play('ui');
+  updateAbilityButtons();
+  window.I18N_2042?.openDialog?.(coreCommandPopover);
+}
+
 function openNodeCommand(node) {
   activeCommandNode = node;
   const tower = node.occupied ? state.towers.find((entry) => entry.id === node.occupied) : null;
@@ -1613,9 +1573,17 @@ function buildTowerAtNode(node, towerTypeKey) {
 }
 
 function handleCanvasClick(event) {
-  if (!state.started || state.gameOver) return;
+  if (state.gameOver) return;
   const { x, y } = getCanvasCoordinates(event);
   if (collectItemAt(x, y)) return;
+
+  const core = getCorePosition();
+  if (Math.hypot(core.x - x, core.y - y) <= CORE_OUTER_RADIUS + 12) {
+    openCoreCommand();
+    return;
+  }
+
+  if (!state.started) return;
   const node = nodes.find((entry) => Math.hypot(entry.x - x, entry.y - y) <= 30);
   if (node) {
     openNodeCommand(node);
