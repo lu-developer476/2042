@@ -1545,6 +1545,65 @@ td { color: var(--muted); }
   width: min(94vw, 620px);
 }
 
+.core-command-dialog {
+  width: min(94vw, 820px);
+}
+
+.core-command-popover {
+  width: 100%;
+  display: grid;
+  gap: 12px;
+  padding: clamp(16px, 2vw, 24px);
+  background: linear-gradient(145deg, rgba(14, 29, 45, 0.97), rgba(31, 35, 70, 0.97));
+}
+
+.core-command-popover h3 {
+  margin: 0;
+  padding-right: 34px;
+  font-family: 'Orbitron', sans-serif;
+}
+
+.core-command-popover > .microcopy {
+  margin: 0;
+}
+
+body.game-page .core-abilities.ability-help {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+}
+
+body.game-page .core-abilities.ability-help > .ability-card {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  align-content: start;
+  justify-items: stretch;
+  gap: 10px;
+  min-width: 0;
+  min-height: 150px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.045);
+}
+
+body.game-page .core-abilities dt,
+body.game-page .core-abilities .button {
+  width: 100%;
+}
+
+body.game-page .core-abilities .button {
+  min-height: 44px;
+  white-space: normal;
+}
+
+body.game-page .core-abilities dd {
+  text-align: left;
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
 .node-command-popover {
   width: 100%;
   max-height: min(82svh, 700px);
