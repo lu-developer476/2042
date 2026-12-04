@@ -698,7 +698,6 @@ class CoreInterceptor {
       this.detonationTimer = 5;
       this.x = this.target.x;
       this.y = this.target.y;
-      this.rotation = Math.atan2(this.target.y - dy, this.target.x - dx);
       createFloatingText(this.target.x, this.target.y - 22, 'INTERCEPTADO', '#6df2ff');
     }
 
