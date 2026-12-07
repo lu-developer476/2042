@@ -115,6 +115,7 @@ export const scenarios = [
   },
 ];
 
+export const GRID_SIZE = 48;
 export const STAGE_SIZE = 5;
 export const TOTAL_STAGES = 5;
 
@@ -123,7 +124,7 @@ const DETOUR_WIDTH_GROWTH = 118;
 const BASE_ROUTE_EXTENSION_STEPS = 1;
 const STAGE_WORLD_WIDTH_GROWTH = 220;
 const BASE_WORLD_WIDTH = 960;
-const WORLD_HEIGHT = 540;
+const WORLD_HEIGHT = 576;
 
 function clonePoint(point) {
   return { ...point };
@@ -208,12 +209,37 @@ function isNearRoute(point, routes) {
   return routes.some((route) => route.slice(1).some((end, index) => distanceToSegment(point, route[index], end) < 42));
 }
 
-function stageNodes(nodes, routes, stageIndex, worldWidth) {
-  const cloned = nodes.map((node) => ({ ...node, occupied: null }));
-  let nextId = Math.max(...cloned.map((node) => node.id)) + 1;
-  const candidates = [];
+function snapToGridCenter(point, worldWidth) {
+  const columns = Math.max(1, Math.floor(worldWidth / GRID_SIZE));
+  const rows = Math.floor(WORLD_HEIGHT / GRID_SIZE);
+  const column = clamp(Math.round((point.x - GRID_SIZE / 2) / GRID_SIZE), 0, columns - 1);
+  const row = clamp(Math.round((point.y - GRID_SIZE / 2) / GRID_SIZE), 0, rows - 1);
+  return {
+    x: column * GRID_SIZE + GRID_SIZE / 2,
+    y: row * GRID_SIZE + GRID_SIZE / 2,
+  };
+}
 
-  routes.slice(nodes.length > 0 ? 0 : 0).forEach((route, routeIndex) => {
+function stageNodes(nodes, routes, stageIndex, worldWidth) {
+  const targetCount = nodes.length + 3 + stageIndex * 2;
+  const placed = [];
+  let nextId = Math.max(0, ...nodes.map((node) => node.id)) + 1;
+
+  const addCandidate = (candidate, id = nextId) => {
+    const position = snapToGridCenter(candidate, worldWidth);
+    if (isNearRoute(position, routes)) return false;
+    if (placed.some((node) => Math.hypot(node.x - position.x, node.y - position.y) < 68)) return false;
+    placed.push({ id, ...position, occupied: null });
+    if (id === nextId) nextId += 1;
+    return true;
+  };
+
+  // Preserve the scenario's authored build sites, but snap each one to the
+  // exact center of its cell and discard sites consumed by a route in this stage.
+  nodes.forEach((node) => addCandidate(node, node.id));
+
+  const candidates = [];
+  routes.forEach((route, routeIndex) => {
     if (routeIndex < 2 && stageIndex === 0) return;
     route.slice(1, -1).forEach((point, pointIndex) => {
       if ((pointIndex + routeIndex) % 2 !== 0) return;
@@ -221,41 +247,46 @@ function stageNodes(nodes, routes, stageIndex, worldWidth) {
       const horizontal = Math.abs(point.x - previous.x) >= Math.abs(point.y - previous.y);
       const offset = 58 + ((routeIndex + pointIndex + stageIndex) % 2) * 18;
       candidates.push({
-        x: clamp(point.x + (horizontal ? 0 : (routeIndex % 2 ? -offset : offset)), 48, worldWidth - 48),
-        y: clamp(point.y + (horizontal ? (routeIndex % 2 ? -offset : offset) : 0), 48, WORLD_HEIGHT - 48),
+        x: point.x + (horizontal ? 0 : (routeIndex % 2 ? -offset : offset)),
+        y: point.y + (horizontal ? (routeIndex % 2 ? -offset : offset) : 0),
       });
     });
   });
 
-  // The vertical ingress sectors receive dedicated build sites on both sides of
-  // their lane, so players can answer a top or bottom breach immediately.
+  // Dedicated positions around the vertical ingress lanes.
   routes.filter((route) => route[0].y === 0 || route[0].y === WORLD_HEIGHT).forEach((route, index) => {
     const fromTop = route[0].y === 0;
     const laneY = route[1].y;
     const side = index % 2 === 0 ? 1 : -1;
     candidates.push(
-      { x: clamp(route[0].x + side * 76, 48, worldWidth - 48), y: (route[0].y + laneY) / 2 },
-      { x: (route[1].x + route[2].x) / 2, y: clamp(laneY + (fromTop ? 70 : -70), 48, WORLD_HEIGHT - 48) },
-      { x: clamp(route[2].x + side * 70, 48, worldWidth - 48), y: (route[2].y + route[3].y) / 2 },
+      { x: route[0].x + side * 76, y: (route[0].y + laneY) / 2 },
+      { x: (route[1].x + route[2].x) / 2, y: laneY + (fromTop ? 70 : -70) },
+      { x: route[2].x + side * 70, y: (route[2].y + route[3].y) / 2 },
     );
   });
 
-  const additionsNeeded = 3 + stageIndex * 2;
-  // Deterministic reserve pads keep expanding sectors buildable even where a
-  // route's bends consume the closest positions.
-  for (let attempt = 0; attempt < additionsNeeded * 12; attempt += 1) {
-    candidates.push({
-      x: 58 + ((stageIndex * 149 + attempt * 127) % Math.max(1, worldWidth - 116)),
-      y: 54 + ((stageIndex * 73 + attempt * 89) % (WORLD_HEIGHT - 108)),
-    });
+  // Deterministic reserve positions provide enough build sites as the map grows.
+  const columns = Math.floor(worldWidth / GRID_SIZE);
+  const rows = Math.floor(WORLD_HEIGHT / GRID_SIZE);
+  const gridCells = [];
+  for (let row = 0; row < rows; row += 1) {
+    for (let column = 0; column < columns; column += 1) {
+      gridCells.push({
+        x: column * GRID_SIZE + GRID_SIZE / 2,
+        y: row * GRID_SIZE + GRID_SIZE / 2,
+        order: (column * 37 + row * 61 + stageIndex * 97) % (columns * rows),
+      });
+    }
   }
+  gridCells.sort((a, b) => a.order - b.order);
+  candidates.push(...gridCells);
+
   for (const candidate of candidates) {
-    if (cloned.length >= nodes.length + additionsNeeded) break;
-    if (isNearRoute(candidate, routes) || cloned.some((node) => Math.hypot(node.x - candidate.x, node.y - candidate.y) < 68)) continue;
-    cloned.push({ id: nextId, ...candidate, occupied: null });
-    nextId += 1;
+    if (placed.length >= targetCount) break;
+    addCandidate(candidate);
   }
-  return cloned;
+
+  return placed;
 }
 
 export function getStageForWave(waveIndex) {
@@ -266,7 +297,7 @@ export function getScenarioLayout(scenario, waveIndex = 0, difficultyKey = 'norm
   const stageIndex = getStageForWave(waveIndex) - 1;
   const routes = stageRoutes(scenario.routes, stageIndex);
   const furthestPoint = Math.max(...routes.flat().map((point) => point.x));
-  const worldWidth = Math.max(BASE_WORLD_WIDTH + STAGE_WORLD_WIDTH_GROWTH * stageIndex, furthestPoint + 40);
+  const worldWidth = Math.ceil((Math.max(BASE_WORLD_WIDTH + STAGE_WORLD_WIDTH_GROWTH * stageIndex, furthestPoint) + GRID_SIZE) / GRID_SIZE) * GRID_SIZE;
   return {
     ...scenario,
     stageIndex,
