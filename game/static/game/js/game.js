@@ -640,6 +640,7 @@ class CoreInterceptor {
     this.rotation = Math.PI;
     this.target = null;
     this.detonationTimer = 0;
+    this.soundTimer = this.routeIndex * 0.2;
   }
 
   update(dt) {
@@ -667,7 +668,7 @@ class CoreInterceptor {
 
         target.hp -= remainingDamage;
         createFloatingText(target.x, target.y - 22, `-${damage} IMPACTO`, '#6df2ff');
-        soundEngine.play('hit');
+        soundEngine.play('interceptorImpact');
         if (target.hp <= 0) destroyEnemy(target);
         this.target = null;
         this.exploding = true;
@@ -680,6 +681,12 @@ class CoreInterceptor {
 
     const next = this.path[this.pathIndex - 1];
     if (!next) return false;
+
+    this.soundTimer -= dt;
+    if (this.soundTimer <= 0) {
+      soundEngine.play('interceptorMove');
+      this.soundTimer = 0.82;
+    }
 
     const dx = next.x - this.x;
     const dy = next.y - this.y;
@@ -772,6 +779,7 @@ function applyBlastDamage(primaryTarget, damage, radius, attackType) {
 }
 
 function destroyTower(tower, label = 'TORRE CAÍDA') {
+  soundEngine.play('towerExplosion');
   state.towers = state.towers.filter((entry) => entry.id !== tower.id);
   const node = nodes.find((entry) => entry.occupied === tower.id);
   if (node) node.occupied = null;
@@ -796,7 +804,7 @@ function createFloatingText(x, y, text, color = '#ffffff') {
 }
 
 function destroyEnemy(enemy) {
-  soundEngine.play('kill');
+  soundEngine.play('enemyExplosion');
   state.enemies = state.enemies.filter((entry) => entry !== enemy);
   state.credits += enemy.reward;
   state.kills += 1;
@@ -1518,7 +1526,7 @@ function closeNodeCommand() {
 
 function openCoreCommand() {
   closeNodeCommand();
-  soundEngine.play('ui');
+  soundEngine.play('core');
   updateAbilityButtons();
   window.I18N_2042?.openDialog?.(coreCommandPopover);
 }
@@ -1526,6 +1534,7 @@ function openCoreCommand() {
 function openNodeCommand(node) {
   activeCommandNode = node;
   const tower = node.occupied ? state.towers.find((entry) => entry.id === node.occupied) : null;
+  soundEngine.play(tower ? 'select' : 'node');
   if (tower) {
     state.selectedTowerId = tower.id;
     state.selectedTowerType = null;
@@ -1602,7 +1611,7 @@ speedButton.addEventListener('click', () => {
 });
 empButton.addEventListener('click', () => {
   if (empButton.disabled) return;
-  soundEngine.play('ability');
+  soundEngine.play('defense');
   state.credits -= 160;
   state.abilitiesUsed += 1;
   announce('EMP global activado.');
@@ -1613,7 +1622,7 @@ empButton.addEventListener('click', () => {
 });
 repairButton.addEventListener('click', () => {
   if (repairButton.disabled) return;
-  soundEngine.play('ability');
+  soundEngine.play('defense');
   state.credits -= 120;
   state.abilitiesUsed += 1;
   announce('Reparación del core activada.');
@@ -1625,7 +1634,7 @@ overclockButton.addEventListener('click', () => {
   if (overclockButton.disabled) return;
   const tower = state.towers.find((entry) => entry.id === state.selectedTowerId);
   if (!tower) return;
-  soundEngine.play('ability');
+  soundEngine.play('defense');
   state.credits -= 90;
   state.abilitiesUsed += 1;
   announce('Overclock de torre activado.');
@@ -1635,7 +1644,7 @@ overclockButton.addEventListener('click', () => {
 });
 interceptorButton.addEventListener('click', () => {
   if (interceptorButton.disabled) return;
-  soundEngine.play('ability');
+  soundEngine.play('defense');
   state.credits -= 110;
   state.abilitiesUsed += 1;
   const routeCount = getActiveScenario().routes.length;

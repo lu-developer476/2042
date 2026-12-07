@@ -248,13 +248,35 @@ export const soundEngine = {
   },
 
   play(name) {
-    const cooldowns = { shoot: 55, zap: 70, hit: 120, kill: 80, spawn: 80, ui: 40 };
+    const cooldowns = {
+      shoot: 55, zap: 70, hit: 120, kill: 80, spawn: 80, ui: 40,
+      node: 65, select: 65, core: 120, defense: 90,
+      enemyExplosion: 90, towerExplosion: 150,
+      interceptorMove: 150, interceptorImpact: 100,
+    };
     const now = performance.now();
     if (cooldowns[name] && now - (this.lastPlayed[name] || 0) < cooldowns[name]) return;
     this.lastPlayed[name] = now;
 
     const sounds = {
       ui: () => this.tone({ frequency: 720, endFrequency: 980, duration: 0.055, type: 'triangle', volume: 0.025 }),
+      node: () => {
+        this.tone({ frequency: 520, endFrequency: 790, duration: 0.07, type: 'triangle', volume: 0.022 });
+        this.tone({ frequency: 1040, endFrequency: 920, duration: 0.055, type: 'sine', volume: 0.012, delay: 0.035 });
+      },
+      select: () => {
+        this.tone({ frequency: 390, endFrequency: 570, duration: 0.075, type: 'triangle', volume: 0.024 });
+        this.tone({ frequency: 760, endFrequency: 690, duration: 0.06, type: 'sine', volume: 0.012, delay: 0.035 });
+      },
+      core: () => {
+        this.tone({ frequency: 180, endFrequency: 260, duration: 0.2, type: 'sine', volume: 0.035 });
+        this.tone({ frequency: 520, endFrequency: 980, duration: 0.17, type: 'triangle', volume: 0.022, delay: 0.055 });
+        this.noise({ duration: 0.07, volume: 0.012, delay: 0.035, highpass: 1800, lowpass: 6200 });
+      },
+      defense: () => {
+        this.noise({ duration: 0.14, volume: 0.026, highpass: 850, lowpass: 5200 });
+        [330, 495, 740].forEach((frequency, index) => this.tone({ frequency, endFrequency: frequency * 1.18, duration: 0.11, type: 'triangle', volume: 0.026, delay: index * 0.055 }));
+      },
       start: () => [[180, 330, 0], [330, 520, 0.09], [520, 780, 0.18]].forEach(([f, end, delay]) => this.tone({ frequency: f, endFrequency: end, duration: 0.15, type: 'triangle', volume: 0.035, delay })),
       wave: () => { this.noise({ duration: 0.13, volume: 0.032, highpass: 350, lowpass: 2800 }); this.tone({ frequency: 120, endFrequency: 230, duration: 0.2, type: 'sawtooth', volume: 0.035, delay: 0.02 }); },
       build: () => { this.tone({ frequency: 420, endFrequency: 760, duration: 0.09, type: 'square', volume: 0.025 }); this.tone({ frequency: 940, duration: 0.12, type: 'sine', volume: 0.022, delay: 0.08 }); },
@@ -263,6 +285,24 @@ export const soundEngine = {
       zap: () => { this.noise({ duration: 0.075, volume: 0.026, highpass: 1200, lowpass: 7000 }); this.tone({ frequency: 180, endFrequency: 1440, duration: 0.09, type: 'sawtooth', volume: 0.018 }); },
       hit: () => { this.noise({ duration: 0.085, volume: 0.038, highpass: 160, lowpass: 1800 }); this.tone({ frequency: 155, endFrequency: 62, duration: 0.09, type: 'triangle', volume: 0.032 }); },
       kill: () => { this.noise({ duration: 0.1, volume: 0.03, highpass: 600, lowpass: 4200 }); this.tone({ frequency: 420, endFrequency: 880, duration: 0.11, type: 'sine', volume: 0.032, delay: 0.025 }); },
+      enemyExplosion: () => {
+        this.noise({ duration: 0.18, volume: 0.052, highpass: 80, lowpass: 1900 });
+        this.tone({ frequency: 132, endFrequency: 44, duration: 0.23, type: 'sine', volume: 0.05 });
+        this.noise({ duration: 0.075, volume: 0.014, delay: 0.055, highpass: 2400, lowpass: 7600 });
+      },
+      towerExplosion: () => {
+        this.noise({ duration: 0.3, volume: 0.062, highpass: 55, lowpass: 1500 });
+        this.tone({ frequency: 108, endFrequency: 36, duration: 0.34, type: 'sine', volume: 0.06 });
+        this.noise({ duration: 0.12, volume: 0.02, delay: 0.09, highpass: 1700, lowpass: 6200 });
+      },
+      interceptorMove: () => {
+        this.noise({ duration: 0.11, volume: 0.012, highpass: 900, lowpass: 5200 });
+        this.tone({ frequency: 760, endFrequency: 420, duration: 0.13, type: 'sine', volume: 0.012 });
+      },
+      interceptorImpact: () => {
+        this.noise({ duration: 0.2, volume: 0.046, highpass: 100, lowpass: 3400 });
+        this.tone({ frequency: 220, endFrequency: 58, duration: 0.24, type: 'sawtooth', volume: 0.034 });
+      },
       upgrade: () => [440, 620, 820].forEach((frequency, index) => this.tone({ frequency, duration: 0.1, type: 'triangle', volume: 0.03, delay: index * 0.065 })),
       ability: () => { this.noise({ duration: 0.22, volume: 0.034, highpass: 380, lowpass: 5500 }); this.tone({ frequency: 95, endFrequency: 680, duration: 0.3, type: 'sawtooth', volume: 0.04 }); },
       fail: () => this.tone({ frequency: 180, endFrequency: 72, duration: 0.18, type: 'sawtooth', volume: 0.04 }),
