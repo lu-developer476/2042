@@ -221,7 +221,7 @@ function snapToGridCenter(point, worldWidth) {
 }
 
 function stageNodes(nodes, routes, stageIndex, worldWidth) {
-  const targetCount = nodes.length + 3 + stageIndex * 2;
+  const targetCount = nodes.length + 4 + stageIndex * 2;
   const placed = [];
   let nextId = Math.max(0, ...nodes.map((node) => node.id)) + 1;
 
