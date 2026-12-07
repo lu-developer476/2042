@@ -1415,15 +1415,49 @@ function drawPaths(scenario) {
 }
 
 function drawNodes() {
+  const accent = getActiveScenario().palette.accent;
+  const pulse = state.reducedMotion ? 0.62 : 0.62 + Math.sin(performance.now() / 900) * 0.09;
+
   nodes.forEach((node) => {
     ctx.save();
     ctx.beginPath();
-    ctx.fillStyle = node.occupied ? 'rgba(109, 242, 255, 0.14)' : 'rgba(255,255,255,0.04)';
-    ctx.strokeStyle = node.occupied ? 'rgba(109, 242, 255, 0.45)' : 'rgba(255,255,255,0.18)';
+    ctx.fillStyle = node.occupied ? 'rgba(109, 242, 255, 0.14)' : 'rgba(255,255,255,0.035)';
+    ctx.strokeStyle = node.occupied ? 'rgba(109, 242, 255, 0.45)' : accent;
     ctx.lineWidth = 2;
+
+    if (!node.occupied) {
+      // A gentle scenario-colored glow makes build locations discoverable without
+      // competing with the towers or the paths.
+      ctx.globalAlpha = pulse;
+      ctx.shadowColor = accent;
+      ctx.shadowBlur = 8 + pulse * 5;
+    }
+
     ctx.arc(node.x, node.y, TOWER_NODE_RADIUS, 0, Math.PI * 2);
     ctx.fill();
     ctx.stroke();
+
+    if (!node.occupied) {
+      // Dashed inner ring and a small plus sign communicate an available build slot.
+      ctx.globalAlpha = 0.52;
+      ctx.shadowBlur = 0;
+      ctx.setLineDash([3, 4]);
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.arc(node.x, node.y, 12, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.setLineDash([]);
+      ctx.globalAlpha = 0.72;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(node.x - 4, node.y);
+      ctx.lineTo(node.x + 4, node.y);
+      ctx.moveTo(node.x, node.y - 4);
+      ctx.lineTo(node.x, node.y + 4);
+      ctx.stroke();
+    }
+
     ctx.restore();
   });
 }
