@@ -1,5 +1,5 @@
 import { soundEngine } from './audio.js';
-import { scenarios, getScenarioLayout, getStageForWave, STAGE_SIZE, TOTAL_STAGES } from './scenarios.js';
+import { scenarios, getScenarioLayout, getStageForWave, GRID_SIZE, STAGE_SIZE, TOTAL_STAGES } from './scenarios.js';
 import { towerTypes } from './towers.js';
 import { enemyTypes, wavePlan } from './waves.js';
 import { state } from './state.js';
@@ -56,8 +56,26 @@ const PATH_CENTER_WIDTH = 3;
 const TOWER_NODE_RADIUS = 22;
 const CORE_OUTER_RADIUS = 36;
 const CORE_INNER_RADIUS = 23;
-const WORLD_HEIGHT = 540;
+const WORLD_HEIGHT = 576;
 
+function resizeCanvas() {
+  const rect = canvas.getBoundingClientRect();
+  if (!rect.width || !rect.height) return;
+  const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+  const width = Math.max(1, Math.round(rect.width * pixelRatio));
+  const height = Math.max(1, Math.round(rect.height * pixelRatio));
+  if (canvas.width !== width || canvas.height !== height) {
+    canvas.width = width;
+    canvas.height = height;
+  }
+}
+
+const canvasResizeObserver = typeof ResizeObserver !== 'undefined'
+  ? new ResizeObserver(resizeCanvas)
+  : null;
+if (canvasResizeObserver) canvasResizeObserver.observe(canvas.parentElement || canvas);
+window.addEventListener('resize', resizeCanvas, { passive: true });
+resizeCanvas();
 
 function getViewport(scenario = getActiveScenario()) {
   const scale = Math.min(canvas.width / (scenario.worldWidth || canvas.width), canvas.height / WORLD_HEIGHT);
@@ -1375,13 +1393,13 @@ function drawGrid(scenario) {
   ctx.strokeStyle = `${scenario.palette.accent}14`;
   ctx.lineWidth = 1;
   const worldWidth = scenario.worldWidth || canvas.width;
-  for (let x = 0; x <= worldWidth; x += 48) {
+  for (let x = 0; x <= worldWidth; x += GRID_SIZE) {
     ctx.beginPath();
     ctx.moveTo(x, 0);
     ctx.lineTo(x, WORLD_HEIGHT);
     ctx.stroke();
   }
-  for (let y = 0; y <= WORLD_HEIGHT; y += 48) {
+  for (let y = 0; y <= WORLD_HEIGHT; y += GRID_SIZE) {
     ctx.beginPath();
     ctx.moveTo(0, y);
     ctx.lineTo(worldWidth, y);
