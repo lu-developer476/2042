@@ -3442,6 +3442,26 @@ tbody tr.leaderboard-entry:focus-visible {
   transform: none;
 }
 
+/* Limpieza estricta de sombras en las piezas de navegación y acción. */
+.navbar,
+.navbar *,
+.site-footer,
+.site-footer *,
+.button,
+.button:hover:enabled,
+.button:active:enabled,
+.button:focus-visible,
+.utility-button {
+  box-shadow: none !important;
+  text-shadow: none !important;
+  filter: none !important;
+}
+
+.button:hover:enabled,
+.button:active:enabled {
+  transform: none !important;
+}
+
 .tower-card-heading {
   display: flex;
   align-items: center;
