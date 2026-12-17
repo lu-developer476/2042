@@ -293,15 +293,47 @@ export function getStageForWave(waveIndex) {
   return Math.min(TOTAL_STAGES, Math.max(1, Math.floor(Math.max(waveIndex, 0) / STAGE_SIZE) + 1));
 }
 
+function snapRouteToGrid(route, worldWidth, core) {
+  const points = route.map((point, index) => {
+    const snapped = snapToGridCenter(point, worldWidth);
+    return {
+      x: index === 0 && point.x === 0 ? 0 : snapped.x,
+      y: index === 0 && (point.y === 0 || point.y === WORLD_HEIGHT) ? point.y : snapped.y,
+    };
+  });
+
+  const compact = points.filter((point, index) => (
+    index === 0
+    || point.x !== points[index - 1].x
+    || point.y !== points[index - 1].y
+  ));
+
+  // Every attack lane terminates at the same cell-centered CORE.
+  compact[compact.length - 1] = { ...core };
+  return compact;
+}
+
 export function getScenarioLayout(scenario, waveIndex = 0, difficultyKey = 'normal') {
   const stageIndex = getStageForWave(waveIndex) - 1;
-  const routes = stageRoutes(scenario.routes, stageIndex);
-  const furthestPoint = Math.max(...routes.flat().map((point) => point.x));
-  const worldWidth = Math.ceil((Math.max(BASE_WORLD_WIDTH + STAGE_WORLD_WIDTH_GROWTH * stageIndex, furthestPoint) + GRID_SIZE) / GRID_SIZE) * GRID_SIZE;
+  const rawRoutes = stageRoutes(scenario.routes, stageIndex);
+  const furthestPoint = Math.max(...rawRoutes.flat().map((point) => point.x));
+  const worldWidth = Math.ceil(
+    (Math.max(BASE_WORLD_WIDTH + STAGE_WORLD_WIDTH_GROWTH * stageIndex, furthestPoint) + GRID_SIZE) / GRID_SIZE,
+  ) * GRID_SIZE;
+
+  // The CORE and all tower sites use the center of a 48px cell.
+  const core = {
+    x: worldWidth - GRID_SIZE * 1.5,
+    y: WORLD_HEIGHT - GRID_SIZE * 2.5,
+  };
+  const routes = rawRoutes.map((route) => snapRouteToGrid(route, worldWidth, core));
+
   return {
     ...scenario,
     stageIndex,
     worldWidth,
+    worldHeight: WORLD_HEIGHT,
+    core,
     routes,
     nodes: stageNodes(scenario.nodes, routes, stageIndex, worldWidth),
   };
