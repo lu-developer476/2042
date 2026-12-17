@@ -1078,6 +1078,20 @@ function renderDifficultyPicker() {
   syncSetupSelects();
 }
 
+function getTowerIconMarkup(towerType) {
+  const color = towerType.color;
+  const common = `<path d="M10 42 15 35h34l5 7v8H10z" fill="#101e2d" stroke="${color}" stroke-width="2"/><path d="M17 39h30v8H17z" fill="#526c80"/><circle cx="17" cy="44" r="1.8" fill="#dffaff"/><circle cx="47" cy="44" r="1.8" fill="#dffaff"/>`;
+  const models = {
+    pulse: `<rect x="25" y="15" width="14" height="23" rx="2" fill="#07111d" stroke="${color}" stroke-width="2"/><circle cx="32" cy="25" r="8" fill="#101e2d" stroke="${color}" stroke-width="3"/><circle cx="32" cy="25" r="3.5" fill="#dffaff"/><path d="M19 20v11m26-11v11" stroke="${color}" stroke-width="4"/>`,
+    sniper: `<path d="M27 38V18h10v20" fill="#07111d" stroke="${color}" stroke-width="2"/><path d="M30 20V7h4v13" fill="#526c80" stroke="#dffaff" stroke-width="1.5"/><path d="M22 13h20" stroke="${color}" stroke-width="3"/><path d="M32 7V3" stroke="#dffaff" stroke-width="2"/>`,
+    shock: `<rect x="15" y="18" width="10" height="20" fill="#07111d" stroke="${color}" stroke-width="2"/><rect x="39" y="18" width="10" height="20" fill="#07111d" stroke="${color}" stroke-width="2"/><path d="m25 26 6-7-2 9 8-8-3 11 5-5" fill="none" stroke="#dffaff" stroke-width="2.5" stroke-linejoin="round"/><path d="M19 14v5m26-5v5" stroke="${color}" stroke-width="4"/>`,
+    twin: `<rect x="17" y="16" width="11" height="23" fill="#07111d" stroke="${color}" stroke-width="2"/><rect x="36" y="16" width="11" height="23" fill="#07111d" stroke="${color}" stroke-width="2"/><path d="M19 11h7v9h-7zm19 0h7v9h-7z" fill="${color}"/><path d="M21 8v4m19-4v4" stroke="#dffaff" stroke-width="2"/>`,
+    missile: `<path d="M19 17h26v22H19z" fill="#07111d" stroke="${color}" stroke-width="2"/><path d="M22 14h8v9h-8zm12 0h8v9h-8z" fill="#526c80" stroke="${color}" stroke-width="1.5"/><path d="m26 14 2-6 2 6m8 0 2-6 2 6" fill="${color}"/><path d="M24 29h16" stroke="#dffaff" stroke-width="2"/>`,
+    burst: `<circle cx="32" cy="25" r="12" fill="#07111d" stroke="${color}" stroke-width="3"/><circle cx="32" cy="25" r="4" fill="${color}"/>${Array.from({length:6},(_,i)=>{const a=i*Math.PI/3;const x=32+Math.cos(a)*15;const y=25+Math.sin(a)*15;return `<path d="M${x.toFixed(1)} ${y.toFixed(1)}l${(Math.cos(a)*8).toFixed(1)} ${(Math.sin(a)*8).toFixed(1)}" stroke="#dffaff" stroke-width="4" stroke-linecap="square"/>`;}).join('')}`
+  };
+  return `<svg class="tower-icon" viewBox="0 0 64 56" role="img" aria-label="Silueta de ${towerType.name}" xmlns="http://www.w3.org/2000/svg">${common}${models[towerType.key] || ''}</svg>`;
+}
+
 function renderTowerList(container) {
   if (!container) return;
   container.innerHTML = '';
@@ -1085,7 +1099,10 @@ function renderTowerList(container) {
     const button = document.createElement('button');
     button.className = `tower-card ${state.selectedTowerType === towerType.key ? 'active' : ''}`;
     button.innerHTML = `
-      <h3>${towerType.name} · ${towerType.cost}c</h3>
+      <div class="tower-card-heading">
+        ${getTowerIconMarkup(towerType)}
+        <h3>${towerType.name} · ${towerType.cost}c</h3>
+      </div>
       <p>${towerType.description}</p>
       <ul>
         <li>Mejoras: 5 niveles</li>
