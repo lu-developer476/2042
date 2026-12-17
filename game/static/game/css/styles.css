@@ -3415,3 +3415,61 @@ tbody tr.leaderboard-entry:focus-visible {
 /* Navbar y footer sin sombras proyectadas. */
 .navbar,
 .site-footer { box-shadow: none !important; }
+
+
+/* Interfaz sin sombras proyectadas: Navbar, Footer y todos los botones. */
+.navbar,
+.navbar *,
+.site-footer,
+.button,
+.button:hover:enabled,
+.button:active:enabled,
+.button.primary,
+.button.primary:hover:enabled,
+.button.danger,
+.button.ability,
+.button:focus-visible,
+.utility-button,
+.tower-card,
+.tower-card.active,
+.tower-card:hover,
+.navbar-status-panel {
+  box-shadow: none !important;
+}
+
+.button:hover:enabled,
+.button:active:enabled {
+  transform: none;
+}
+
+.tower-card-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  margin-bottom: 8px;
+}
+
+.tower-card-heading h3 {
+  margin: 0;
+  min-width: 0;
+}
+
+.tower-icon {
+  display: block;
+  flex: 0 0 58px;
+  width: 58px;
+  height: 52px;
+  overflow: visible;
+  shape-rendering: geometricPrecision;
+}
+
+.nav-dock .tower-icon {
+  flex-basis: 48px;
+  width: 48px;
+  height: 44px;
+}
+
+.info-dialog .tower-icon {
+  flex-basis: 58px;
+}
