@@ -3410,3 +3410,8 @@ tbody tr.leaderboard-entry:focus-visible {
     box-shadow: 3px 3px 0 rgba(109, 242, 255, 0.2);
   }
 }
+
+
+/* Navbar y footer sin sombras proyectadas. */
+.navbar,
+.site-footer { box-shadow: none !important; }
