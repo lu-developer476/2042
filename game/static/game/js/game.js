@@ -96,10 +96,9 @@ function withWorldViewport(scenario, draw) {
 }
 
 function getCorePosition(scenario = getActiveScenario()) {
+  if (scenario.core) return scenario.core;
   const routeEnds = scenario.routes.map((route) => route[route.length - 1]);
-  const x = Math.max(...routeEnds.map((point) => point.x)) - 60;
-  const y = routeEnds.reduce((sum, point) => sum + point.y, 0) / routeEnds.length;
-  return { x, y };
+  return routeEnds[0] || { x: 0, y: 0 };
 }
 
 const hud = {
