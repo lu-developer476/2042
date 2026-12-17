@@ -414,33 +414,109 @@ class Tower {
 
   draw() {
     ctx.save();
-    ctx.beginPath();
-    ctx.fillStyle = this.type.color;
-    ctx.arc(this.x, this.y, 24, 0, Math.PI * 2);
-    ctx.fill();
+    ctx.translate(this.x, this.y);
+    const color = this.type.color;
+    const dark = '#07111d';
+    const metal = '#24394d';
+    const light = '#dffaff';
 
+    // Base industrial común: placa octogonal, pernos y pedestal.
+    ctx.fillStyle = '#101e2d';
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 2;
     ctx.beginPath();
-    ctx.fillStyle = '#08121e';
-    ctx.arc(this.x, this.y, 12, 0, Math.PI * 2);
-    ctx.fill();
+    ctx.moveTo(-22, -10); ctx.lineTo(-15, -20); ctx.lineTo(15, -20);
+    ctx.lineTo(22, -10); ctx.lineTo(22, 13); ctx.lineTo(14, 21);
+    ctx.lineTo(-14, 21); ctx.lineTo(-22, 13); ctx.closePath();
+    ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#7f9bb0';
+    for (const [x, y] of [[-15,-12],[15,-12],[-15,13],[15,13]]) {
+      ctx.beginPath(); ctx.arc(x,y,2,0,Math.PI*2); ctx.fill();
+    }
+    ctx.fillStyle = metal;
+    ctx.fillRect(-13, -12, 26, 26);
+    ctx.strokeStyle = '#58758b';
+    ctx.strokeRect(-13, -12, 26, 26);
+
+    if (this.typeKey === 'pulse') {
+      // Emisor de pulso: núcleo luminoso y cuatro bobinas.
+      ctx.fillStyle = dark; ctx.fillRect(-8,-16,16,25);
+      ctx.fillStyle = color; ctx.fillRect(-5,-19,10,5);
+      ctx.fillRect(-5,7,10,5);
+      ctx.strokeStyle = color; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(0,-3,9,0,Math.PI*2); ctx.stroke();
+      ctx.fillStyle = light; ctx.beginPath(); ctx.arc(0,-3,4,0,Math.PI*2); ctx.fill();
+      ctx.fillStyle = color;
+      for (const [x,y] of [[-12,-7],[12,-7],[-12,5],[12,5]]) ctx.fillRect(x-2,y-4,4,8);
+    } else if (this.typeKey === 'sniper') {
+      // Torre de precisión: columna elevada, mira y cañón largo.
+      ctx.fillStyle = dark; ctx.fillRect(-7,-18,14,29);
+      ctx.fillStyle = color; ctx.fillRect(-5,-22,10,8);
+      ctx.fillStyle = metal; ctx.fillRect(-3,-34,6,18);
+      ctx.fillStyle = color; ctx.fillRect(-2,-39,4,9);
+      ctx.fillStyle = dark; ctx.fillRect(-2,-15,4,15);
+      ctx.strokeStyle = light; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(-11,-26); ctx.lineTo(11,-26); ctx.stroke();
+    } else if (this.typeKey === 'shock') {
+      // Dos electrodos separados con arco eléctrico central.
+      ctx.fillStyle = dark;
+      ctx.fillRect(-15,-21,9,25); ctx.fillRect(6,-21,9,25);
+      ctx.fillStyle = color;
+      ctx.fillRect(-13,-25,5,8); ctx.fillRect(8,-25,5,8);
+      ctx.strokeStyle = light; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.moveTo(-7,-10); ctx.lineTo(-2,-15); ctx.lineTo(2,-5); ctx.lineTo(7,-12); ctx.stroke();
+      ctx.fillStyle = color; ctx.fillRect(-4,7,8,5);
+    } else if (this.typeKey === 'twin') {
+      // Dos cañones independientes, paralelos y orientados al frente.
+      ctx.fillStyle = dark; ctx.fillRect(-15,-20,11,29); ctx.fillRect(4,-20,11,29);
+      ctx.fillStyle = color; ctx.fillRect(-14,-28,9,12); ctx.fillRect(5,-28,9,12);
+      ctx.fillStyle = light; ctx.fillRect(-12,-31,5,4); ctx.fillRect(7,-31,5,4);
+      ctx.fillStyle = '#91aabd'; ctx.fillRect(-17,3,34,5);
+    } else if (this.typeKey === 'missile') {
+      // Silo blindado: tambor hexagonal y cuatro tubos de lanzamiento.
+      ctx.fillStyle = dark; ctx.fillRect(-15,-19,30,28);
+      ctx.strokeStyle = color; ctx.lineWidth = 2;
+      ctx.strokeRect(-15,-19,30,28);
+      ctx.fillStyle = '#526c80';
+      for (const [x,y] of [[-8,-13],[5,-13],[-8,2],[5,2]]) {
+        ctx.fillRect(x,y,8,9); ctx.fillStyle = color;
+        ctx.fillRect(x+2,y-3,4,3); ctx.fillStyle = '#526c80';
+      }
+      ctx.fillStyle = light; ctx.fillRect(-2,-23,4,5);
+    } else if (this.typeKey === 'burst') {
+      // Torre rotativa: tambor central y seis bocas de disparo.
+      ctx.fillStyle = dark; ctx.beginPath(); ctx.arc(0,-4,13,0,Math.PI*2); ctx.fill();
+      ctx.strokeStyle = color; ctx.lineWidth = 3; ctx.stroke();
+      ctx.fillStyle = '#91aabd';
+      for (let i=0;i<6;i++) {
+        const angle = i*Math.PI/3;
+        const x = Math.cos(angle)*10, y = -4+Math.sin(angle)*10;
+        ctx.save(); ctx.translate(x,y); ctx.rotate(angle);
+        ctx.fillRect(-2,-15,4,11); ctx.fillStyle = color;
+        ctx.fillRect(-2,-17,4,3); ctx.restore(); ctx.fillStyle = '#91aabd';
+      }
+      ctx.fillStyle = color; ctx.beginPath(); ctx.arc(0,-4,4,0,Math.PI*2); ctx.fill();
+    }
+
+    // Nivel en placa frontal, sin tapar la silueta del arma.
+    ctx.fillStyle = '#edf5ff';
+    ctx.font = 'bold 9px Orbitron';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(String(this.level), 0, 16);
 
     if (this.id === state.selectedTowerId) {
       ctx.beginPath();
       ctx.strokeStyle = 'rgba(109,242,255,0.35)';
       ctx.lineWidth = 2;
-      ctx.arc(this.x, this.y, this.range, 0, Math.PI * 2);
+      ctx.arc(0, 0, this.range, 0, Math.PI * 2);
       ctx.stroke();
     }
-
-    ctx.fillStyle = '#edf5ff';
-    ctx.font = '12px Orbitron';
-    ctx.textAlign = 'center';
-    ctx.fillText(`Lv.${this.level}`, this.x, this.y + 4);
     if (this.hp < this.maxHp) {
-      ctx.fillStyle = 'rgba(255,255,255,0.16)';
-      ctx.fillRect(this.x - 20, this.y + 29, 40, 4);
+      ctx.fillStyle = 'rgba(255,255,255,0.2)';
+      ctx.fillRect(-20, 26, 40, 4);
       ctx.fillStyle = '#6cff95';
-      ctx.fillRect(this.x - 20, this.y + 29, 40 * (this.hp / this.maxHp), 4);
+      ctx.fillRect(-20, 26, 40 * (this.hp / this.maxHp), 4);
     }
     ctx.restore();
   }
