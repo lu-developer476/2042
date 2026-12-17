@@ -1529,6 +1529,9 @@ function drawNodes() {
   const pulse = state.reducedMotion ? 0.62 : 0.62 + Math.sin(performance.now() / 900) * 0.09;
 
   nodes.forEach((node) => {
+    // Los nodos ocupados quedan representados únicamente por el modelo físico de la torre.
+    if (node.occupied) return;
+
     ctx.save();
     ctx.beginPath();
     ctx.fillStyle = node.occupied ? 'rgba(109, 242, 255, 0.14)' : 'rgba(255,255,255,0.035)';
