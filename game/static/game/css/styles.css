@@ -2790,3 +2790,623 @@ body.game-page .audio-utility-group .audio-utility-control {
   min-width: 0;
   text-align: center;
 }
+
+
+/* ==========================================================================
+   2042 // CYBERBRUTALISM
+   Interface-only visual layer. Gameplay canvas and simulation remain untouched.
+   ========================================================================== */
+
+:root,
+:root[data-theme="dark"] {
+  --bg: #070b14;
+  --bg-secondary: #0b1220;
+  --surface: #0d1727;
+  --surface-strong: #101c2f;
+  --line: rgba(109, 242, 255, 0.34);
+  --line-strong: rgba(109, 242, 255, 0.72);
+  --text: #edf5ff;
+  --muted: #a4b2c8;
+  --cyan: #6df2ff;
+  --violet: #9b88ff;
+  --danger: #ff5e8e;
+  --success: #78f0b2;
+  --warning: #ffc869;
+  --shadow: 5px 5px 0 rgba(109, 242, 255, 0.25);
+}
+
+:root[data-theme="light"] {
+  --bg: #edf1f7;
+  --bg-secondary: #f8f9fc;
+  --surface: #ffffff;
+  --surface-strong: #ffffff;
+  --line: rgba(18, 38, 64, 0.3);
+  --line-strong: rgba(0, 111, 150, 0.72);
+  --text: #111b2a;
+  --muted: #4c5b70;
+  --cyan: #007d9c;
+  --violet: #6550c8;
+  --danger: #c72b60;
+  --success: #167b50;
+  --warning: #a96700;
+  --shadow: 5px 5px 0 rgba(17, 39, 64, 0.18);
+}
+
+html {
+  background: var(--bg);
+}
+
+body {
+  color: var(--text);
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(rgba(109, 242, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(109, 242, 255, 0.045) 1px, transparent 1px);
+  background-size: 42px 42px;
+  background-attachment: fixed;
+}
+
+:root[data-theme="light"] body {
+  background-image:
+    linear-gradient(rgba(17, 39, 64, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(17, 39, 64, 0.055) 1px, transparent 1px);
+}
+
+body,
+button,
+input,
+select,
+textarea {
+  font-family: 'Inter', sans-serif;
+}
+
+.brand-kicker,
+.eyebrow,
+.navbar-status-trigger > span,
+.navbar-status-panel .side-label,
+.side-label,
+.hud-item > span,
+.intel-strip > div > span,
+.audio-console-title,
+.node-command-kicker,
+.guide-enemy-stats,
+th,
+.leaderboard-row,
+.leaderboard-entry td:first-child,
+.desktop-only-notice__mark {
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+h1,
+h2,
+h3,
+.brand-title,
+.card h2,
+.hud-item strong,
+.intel-strip strong,
+.side-card strong,
+.side-metric strong {
+  letter-spacing: -0.035em;
+}
+
+h1,
+h2,
+h3,
+p {
+  text-wrap: pretty;
+}
+
+/* Square geometry replaces the old glass-card language. */
+.navbar,
+.app-sidebar,
+.side-card,
+.side-metric,
+.setup-panel,
+.card,
+.game-panel,
+.hud-item,
+.intel-strip > div,
+.battlefield-wrap,
+.board-controls .microcopy,
+.navbar-status-menu,
+.navbar-status-panel,
+.music-console,
+.audio-settings-group,
+.leaderboard-row,
+.tower-card,
+.play-dialog-section,
+.dialog-card,
+.play-popover,
+.play-popover-trigger,
+.scenario-chip,
+.desktop-only-notice__mark,
+.site-footer,
+.input,
+.button,
+.navbar-links,
+.navbar-links a,
+.navbar-dialog-trigger,
+.utility-button,
+.guide-tabs .button,
+.table-wrap,
+th,
+td {
+  border-radius: 0 !important;
+}
+
+.navbar,
+.app-sidebar,
+.side-card,
+.side-metric,
+.setup-panel,
+.card,
+.game-panel,
+.hud-item,
+.intel-strip > div,
+.leaderboard-row,
+.tower-card,
+.play-dialog-section,
+.dialog-card,
+.play-popover,
+.navbar-status-menu,
+.navbar-status-panel,
+.music-console,
+.audio-settings-group {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.navbar {
+  background: var(--surface-strong);
+  border: 2px solid var(--line-strong);
+  box-shadow: 5px 5px 0 rgba(109, 242, 255, 0.28);
+}
+
+.brand {
+  gap: 2px;
+}
+
+.brand-title {
+  color: var(--text);
+  font-size: clamp(1.05rem, 1.5vw, 1.4rem);
+  letter-spacing: -0.06em;
+}
+
+.navbar-links {
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--line);
+  background: #080e19;
+}
+
+.navbar-links a,
+.navbar-dialog-trigger,
+.navbar-status-trigger {
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 12px;
+  color: var(--muted);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.navbar-links a:hover,
+.navbar-dialog-trigger:hover,
+.navbar-status-trigger:hover,
+.navbar-status-menu[open] .navbar-status-trigger,
+.side-nav a:hover {
+  color: #07111d;
+  background: var(--cyan);
+}
+
+.navbar-links a:focus-visible,
+.navbar-dialog-trigger:focus-visible,
+.navbar-status-trigger:focus-visible {
+  outline: 2px solid var(--violet);
+  outline-offset: 2px;
+}
+
+.preference-actions {
+  gap: 5px;
+}
+
+.utility-button {
+  min-width: 42px;
+  min-height: 38px;
+  padding: 7px 9px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--cyan);
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 700;
+}
+
+.page-shell {
+  isolation: isolate;
+}
+
+.setup-panel,
+.card,
+.game-panel {
+  background: var(--bg-secondary);
+  border: 2px solid var(--line);
+  box-shadow: 4px 4px 0 rgba(109, 242, 255, 0.12);
+}
+
+.app-sidebar {
+  background: var(--surface);
+  border: 2px solid var(--line);
+  box-shadow: 4px 4px 0 rgba(109, 242, 255, 0.12);
+}
+
+.side-card,
+.side-metric,
+.hud-item,
+.intel-strip > div,
+.leaderboard-row,
+.tower-card,
+.play-dialog-section {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: none;
+}
+
+.side-card strong,
+.side-metric strong,
+.hud-item strong,
+.intel-strip strong {
+  color: var(--text);
+}
+
+.side-label,
+.side-metric span,
+.hud-item span,
+.intel-strip span {
+  color: var(--muted);
+  font-size: 0.7rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.sidebar-badge {
+  border: 1px solid var(--success);
+  background: transparent;
+  color: var(--success);
+}
+
+.battlefield-wrap {
+  border: 2px solid var(--cyan);
+  background: #03060d;
+  box-shadow: 5px 5px 0 rgba(109, 242, 255, 0.24);
+}
+
+/* The Canvas itself is deliberately not recolored or filtered. */
+#battlefield {
+  border-radius: 0;
+  filter: none;
+}
+
+.hud-item {
+  border-top: 2px solid var(--cyan);
+}
+
+.intel-strip > div {
+  border-left: 2px solid var(--violet);
+}
+
+.board-controls h3,
+.audio-console-title,
+.guide-dialog-title {
+  color: var(--cyan);
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.board-controls .microcopy {
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.navbar-status-menu {
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+}
+
+.navbar-status-panel {
+  background: var(--surface-strong);
+  border: 2px solid var(--line-strong);
+}
+
+.music-console,
+.audio-settings-group {
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.audio-panel-title,
+.audio-console-title {
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.tower-card {
+  border-left: 3px solid var(--line-strong);
+}
+
+.tower-card.active {
+  border-color: var(--cyan);
+  box-shadow: 3px 3px 0 rgba(109, 242, 255, 0.22);
+}
+
+.button {
+  min-height: 38px;
+  padding: 9px 13px;
+  border: 2px solid var(--text);
+  background: var(--surface);
+  color: var(--text);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+  box-shadow: 3px 3px 0 rgba(237, 245, 255, 0.2);
+  transition: transform 100ms ease, box-shadow 100ms ease, background-color 100ms ease;
+}
+
+.button:hover:enabled {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 rgba(109, 242, 255, 0.38);
+}
+
+.button:active:enabled {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 rgba(109, 242, 255, 0.3);
+}
+
+.button.primary {
+  border-color: var(--cyan);
+  background: var(--cyan);
+  color: #06101b;
+  box-shadow: 3px 3px 0 rgba(109, 242, 255, 0.28);
+}
+
+.button.primary:hover:enabled {
+  background: #a4f8ff;
+  box-shadow: 5px 5px 0 rgba(109, 242, 255, 0.42);
+}
+
+.button.ghost {
+  border-color: var(--line-strong);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.button.danger {
+  border-color: var(--danger);
+  background: var(--danger);
+  color: #190611;
+  box-shadow: 3px 3px 0 rgba(255, 94, 142, 0.25);
+}
+
+.button.ability {
+  border-color: var(--violet);
+  background: var(--violet);
+  color: #100c22;
+  box-shadow: 3px 3px 0 rgba(155, 136, 255, 0.25);
+}
+
+.button:disabled {
+  opacity: 0.42;
+  box-shadow: none;
+}
+
+.button:focus-visible,
+.input:focus-visible,
+select:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--violet);
+  outline-offset: 3px;
+}
+
+.input,
+.setup-select {
+  border: 2px solid var(--line-strong);
+  background: #080e19;
+  color: var(--text);
+  box-shadow: 2px 2px 0 rgba(109, 242, 255, 0.12);
+}
+
+:root[data-theme="light"] .input,
+:root[data-theme="light"] .setup-select {
+  background: #fff;
+  color: #111b2a;
+}
+
+.label {
+  display: inline-block;
+  margin-bottom: 4px;
+  color: var(--cyan);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.info-dialog {
+  color: var(--text);
+}
+
+.info-dialog::backdrop {
+  background: rgba(2, 6, 14, 0.82);
+  backdrop-filter: none;
+}
+
+.dialog-card {
+  border: 2px solid var(--cyan);
+  background: var(--surface-strong);
+  box-shadow: 7px 7px 0 rgba(109, 242, 255, 0.24);
+  scrollbar-color: var(--cyan) var(--surface);
+}
+
+.dialog-card h2 {
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--line-strong);
+  color: var(--text);
+  font-family: 'Orbitron', sans-serif;
+  letter-spacing: -0.045em;
+}
+
+.play-setup-panel {
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+}
+
+.dialog-close,
+.node-command-close {
+  border: 2px solid var(--danger);
+  border-radius: 0 !important;
+  background: var(--danger);
+  color: #190611;
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 700;
+}
+
+.guide-tabs .button[aria-selected="true"],
+.guide-tabs .button.primary {
+  background: var(--cyan);
+  color: #06101b;
+}
+
+.node-command-kicker {
+  color: var(--violet);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.leaderboard-page {
+  border: 2px solid var(--line-strong);
+  background: var(--bg-secondary);
+  box-shadow: 6px 6px 0 rgba(109, 242, 255, 0.18);
+}
+
+.leaderboard-page h1 {
+  display: inline-block;
+  padding-bottom: 8px;
+  border-bottom: 3px solid var(--cyan);
+  font-family: 'Orbitron', sans-serif;
+  letter-spacing: -0.055em;
+}
+
+.table-wrap {
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+th,
+td {
+  border-bottom: 1px solid var(--line);
+  padding: 13px 12px;
+}
+
+th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #080e19;
+  color: var(--cyan);
+  font-size: 0.74rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+td {
+  color: var(--text);
+}
+
+tbody tr:nth-child(even):not(.replay-summary-row) {
+  background: rgba(109, 242, 255, 0.035);
+}
+
+tbody tr.leaderboard-entry {
+  cursor: pointer;
+  transition: background-color 100ms ease;
+}
+
+tbody tr.leaderboard-entry:hover,
+tbody tr.leaderboard-entry:focus-visible {
+  background: rgba(109, 242, 255, 0.12);
+  outline: none;
+}
+
+.replay-summary {
+  border-left: 3px solid var(--violet);
+  padding: 10px 12px;
+  background: var(--surface);
+}
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.015em;
+  background: transparent;
+}
+
+.site-footer a {
+  color: var(--cyan);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.eyebrow {
+  color: var(--cyan);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.text-link {
+  color: var(--cyan);
+  font-family: 'IBM Plex Mono', monospace;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+::selection {
+  color: #06101b;
+  background: var(--cyan);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+@media (max-width: 960px) {
+  .navbar {
+    box-shadow: 3px 3px 0 rgba(109, 242, 255, 0.2);
+  }
+}
